@@ -184,3 +184,15 @@ def test_loss_only_ablation_leaves_the_encoder_input_untouched(tiny_bert: str, t
         a = model(**enc).logits
         b = model(**{k: v for k, v in enc.items() if k != "struct_ids"}).logits
     torch.testing.assert_close(a, b)
+
+
+def test_parity_variant_without_eq_5_layernorm_reproduces_bert(tiny_bert: str, table: Path) -> None:
+    from transformers import BertForMaskedLM
+
+    model, tokenizer = from_bert(CNMBertForMaskedLM, tiny_bert, table, fusion_layernorm=False)
+    bert = BertForMaskedLM.from_pretrained(tiny_bert).eval()
+    enc = tokenizer(SENTENCES, padding=True, return_tensors="pt")
+    with torch.no_grad():
+        cnm_logits = model.eval()(**enc).logits
+        bert_logits = bert(**{k: v for k, v in enc.items() if k != "struct_ids"}).logits
+    torch.testing.assert_close(cnm_logits, bert_logits)

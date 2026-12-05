@@ -152,7 +152,11 @@ class Fusion(nn.Linear):
 
     def __init__(self, config: CNMBertConfig) -> None:
         super().__init__(config.hidden_size + config.struct_dim, config.hidden_size)
-        self.norm = nn.LayerNorm(config.hidden_size, eps=config.layer_norm_eps)
+        self.norm = (
+            nn.LayerNorm(config.hidden_size, eps=config.layer_norm_eps)
+            if config.fusion_layernorm
+            else nn.Identity()
+        )
 
     def forward(self, e_tok: Tensor, s_x: Tensor) -> Tensor:  # type: ignore[override]
         z: Tensor = self.norm(super().forward(torch.cat([e_tok, s_x], -1)))

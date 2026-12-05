@@ -62,7 +62,7 @@ Where the paper gives two values for one quantity, the method section's equation
 | Learnable `s_∅` and `s_unk` | `modeling_cnm_bert.py:91`, `:171` | `test_structure_encoder.py::test_forward_runs_the_tree_once_per_unique_character` |
 | The structural pathway always applies | `modeling_cnm_bert.py:198-199` raises when `struct_ids` is missing | `test_model.py::test_missing_struct_ids_is_an_error` |
 
-- **Choice, Eq. 5 against §4.4.** §4.4 says Identity+Zero preserves the pre-trained representation; Eq. 5's LayerNorm normalises e_tok, so the input to BERT changes at step 0 even though s_x contributes nothing. Eq. 5 governs. On one masked batch, bert-base-chinese scores MLM loss 1.098 and CNM-BERT at initialisation 6.23; without that LayerNorm it scores 1.098.
+- **Choice, Eq. 5.** Eq. 5 is implemented with its LayerNorm; `fusion_layernorm: false` (`configuration_cnm_bert.py`) runs the variant without it. See the last section.
 
 ## Pre-training objective (§3.5, Appendix D)
 
@@ -118,3 +118,8 @@ Where the paper gives two values for one quantity, the method section's equation
 - **Choice, probe.** The paper does not say whether the encoder is frozen; the probe freezes it and trains linear heads on the hidden state at `x`, which tests what the representation already holds.
 - **Choice, CCD tiers.** CCD's four frequency tiers (common, less common, terminology, rare) split as tiers 1–3 for training and tier 4 for the long-tail test.
 - **Choice, flat fusion.** Appendix C describes "a mean over leaf component embeddings"; the flat encoder averages the leaf states of Eq. 1.
+
+## Where the manuscript's statements cannot both hold
+
+Eq. 5 puts a LayerNorm on the fused token embedding, while §4.4 says Identity+Zero initialisation preserves the pre-trained representation; with that LayerNorm the input to BERT changes at step 0.
+Measured MLM loss on one masked batch: bert-base-chinese 1.0984, CNM-BERT without the Eq. 5 LayerNorm 1.0984, CNM-BERT as written 6.23 (`test_model.py::test_parity_variant_without_eq_5_layernorm_reproduces_bert`).

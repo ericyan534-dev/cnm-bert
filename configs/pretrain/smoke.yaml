@@ -1,0 +1,19 @@
+# A few CPU steps of the base recipe on the corpus smoke output; minutes on a laptop.
+base: base.yaml
+data:
+  train_file: data/corpus-smoke/train.txt
+  validation_file: data/corpus-smoke/validation.txt
+  max_length: 64
+  num_proc: null
+training:
+  output_dir: outputs/pretrain/smoke
+  max_steps: 4
+  warmup_steps: 1
+  per_device_train_batch_size: 4
+  effective_batch_size: 8
+  per_device_eval_batch_size: 8
+  fp16: false
+  eval_steps: 4
+  save_steps: 4
+  logging_steps: 1
+  dataloader_num_workers: 0

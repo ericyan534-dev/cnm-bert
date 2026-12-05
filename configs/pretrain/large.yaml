@@ -1,0 +1,7 @@
+# CNM-BERT large: 24 layers, hidden 1,024, effective batch 512 (Table 6).
+base: base.yaml
+model:
+  init_from: hfl/chinese-roberta-wwm-ext-large
+training:
+  output_dir: outputs/pretrain/large
+  effective_batch_size: 512  # 8 GPUs x 32 x 2 accumulation steps

@@ -1,0 +1,7 @@
+# Table 4 row 3: Tree-MLP fusion without the auxiliary loss (lambda = 0).
+base: base.yaml
+model:
+  config:
+    aux_loss_weight: 0.0
+training:
+  output_dir: outputs/pretrain/structure-only

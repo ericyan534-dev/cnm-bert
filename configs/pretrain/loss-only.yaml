@@ -1,0 +1,7 @@
+# Table 4 row 4: the auxiliary loss on the Tree-MLP embedding, with no fusion into BERT.
+base: base.yaml
+model:
+  config:
+    fuse_structure: false
+training:
+  output_dir: outputs/pretrain/loss-only

@@ -1,0 +1,7 @@
+# The first 300,000 characters of Chinese Wikipedia, for the smoke runs.
+base: corpus.yaml
+output_dir: data/corpus-smoke
+max_tokens: 300000
+validation_every: 20
+sources:
+  - {path: wikimedia/wikipedia, name: 20231101.zh, field: text}

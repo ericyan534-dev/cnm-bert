@@ -1,0 +1,15 @@
+# One learning rate, one seed, 64 examples per split, short sequences: minutes on a laptop.
+base: clue.yaml
+output_dir: outputs/finetune-smoke
+run: [afqmc, csl, cmrc2018, c3, weibo]
+ner_data:
+  weibo: tests/data/ner_synthetic
+defaults:
+  learning_rates: [2.0e-5]
+  seeds: [42]
+  batch_size: 8
+  epochs: 1
+  max_length: 128
+  doc_stride: 32
+  max_samples: 64
+  fp16: false

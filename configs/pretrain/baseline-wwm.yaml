@@ -1,0 +1,8 @@
+# Table 4 row 1: the same recipe with the structural pathway off, i.e. BERT-wwm re-trained.
+base: base.yaml
+model:
+  config:
+    fuse_structure: false
+    aux_loss_weight: 0.0
+training:
+  output_dir: outputs/pretrain/baseline-wwm

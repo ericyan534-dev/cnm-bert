@@ -1,0 +1,6 @@
+# Section 4.1 controlled BERT: structure off and character-level masking in place of WWM.
+base: baseline-wwm.yaml
+data:
+  whole_word_mask: false
+training:
+  output_dir: outputs/pretrain/baseline-bert

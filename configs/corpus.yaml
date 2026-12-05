@@ -1,0 +1,9 @@
+# Section 4.2: Chinese Wikipedia plus filtered CommonCrawl, about 4B tokens.
+output_dir: data/corpus
+max_tokens: 4000000000
+min_chars: 10
+min_han_ratio: 0.5
+validation_every: 1000
+sources:
+  - {path: wikimedia/wikipedia, name: 20231101.zh, field: text}
+  - {path: allenai/c4, data_files: "multilingual/c4-zh.*.json.gz", field: text}

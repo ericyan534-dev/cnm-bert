@@ -1,0 +1,11 @@
+# Section 4.3: CCD probing. Tiers follow CCD: 1 common, 2 less common, 3 terminology, 4 rare.
+data: data/ccd.jsonl
+output_dir: outputs/probe
+seed: 42
+iid_test_fraction: 0.2
+train_tiers: [1, 2, 3]
+test_tiers: [4]
+batch_size: 256
+learning_rate: 1.0e-3
+epochs: 50
+max_strokes: 40

@@ -1,0 +1,38 @@
+# CNM-BERT base, Section 4.4 and Table 6. Every value the pre-training run uses is here.
+optimizer: lamb
+model:
+  init_from: bert-base-chinese
+  structure: data/structure.tsv
+  config:
+    struct_dim: 256
+    num_operators: 16
+    max_tree_depth: 6
+    structure_encoder: tree
+    fuse_structure: true
+    aux_loss_weight: 0.1
+data:
+  train_file: data/corpus/train.txt
+  validation_file: data/corpus/validation.txt
+  max_length: 512
+  mlm_probability: 0.15
+  whole_word_mask: true
+  num_proc: 16
+training:
+  output_dir: outputs/pretrain/base
+  max_steps: 1000000
+  warmup_steps: 10000
+  learning_rate: 1.0e-4
+  lr_scheduler_type: linear
+  weight_decay: 0.01
+  max_grad_norm: 1.0
+  per_device_train_batch_size: 32
+  effective_batch_size: 256  # 8 GPUs x 32
+  fp16: true
+  seed: 42
+  logging_steps: 100
+  eval_strategy: steps
+  eval_steps: 10000
+  save_steps: 10000
+  save_total_limit: 3
+  dataloader_num_workers: 4
+  ddp_find_unused_parameters: true

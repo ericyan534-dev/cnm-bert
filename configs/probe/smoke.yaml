@@ -1,0 +1,5 @@
+# The probe pipeline on the synthetic CCD-format file used by the tests.
+base: ccd.yaml
+data: tests/data/ccd_synthetic.jsonl
+output_dir: outputs/probe-smoke
+epochs: 5

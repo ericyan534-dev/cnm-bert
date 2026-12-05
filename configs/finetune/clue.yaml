@@ -1,0 +1,23 @@
+# Fine-tuning protocol of Section 4.4 and Table 6, for every task of Tables 2 and 3.
+output_dir: outputs/finetune
+run: [afqmc, tnews, iflytek, cmnli, csl, cluewsc2020, cmrc2018, drcd, c3, msra, ontonotes, weibo]
+ner_data:  # character-per-line BIO files: train.txt, validation.txt, test.txt
+  msra: data/ner/msra
+  ontonotes: data/ner/ontonotes4  # LDC2011T03, licensed separately
+  weibo: data/ner/weibo
+defaults:
+  learning_rates: [1.0e-5, 2.0e-5, 3.0e-5, 5.0e-5]
+  seeds: [42, 43, 44, 45, 46]
+  batch_size: 32
+  epochs: 3
+  warmup_ratio: 0.1
+  weight_decay: 0.01
+  early_stopping_patience: 1
+  max_length: 512
+  doc_stride: 128  # MRC windows overlap by this many tokens
+  fp16: true
+tasks:
+  tnews: {epochs: 5}
+  iflytek: {batch_size: 16, epochs: 5}
+  csl: {epochs: 5}
+  cluewsc2020: {epochs: 10, early_stopping_patience: 3}

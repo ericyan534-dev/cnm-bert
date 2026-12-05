@@ -1,0 +1,7 @@
+# Table 4 row 5: a mean over leaf component embeddings replaces the recursive Tree-MLP.
+base: base.yaml
+model:
+  config:
+    structure_encoder: flat
+training:
+  output_dir: outputs/pretrain/flat-fusion

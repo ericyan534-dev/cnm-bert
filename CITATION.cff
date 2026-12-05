@@ -19,7 +19,7 @@ authors:
     email: thomas@linkscape.app
 repository-code: "https://github.com/ericyan534-dev/cnm-bert"
 license: Apache-2.0
-version: 0.1.0
+version: 0.2.0
 keywords:
   - natural language processing
   - Chinese NLP
@@ -35,5 +35,6 @@ preferred-citation:
       given-names: Liqian
     - family-names: Wu
       given-names: Thomas Sing-wing
-  year: 2027
-  notes: "Manuscript submitted to ACL Rolling Review. Authors contributed equally."
+  year: 2026
+  notes: "Under review at ACL Rolling Review. Authors contributed equally."
+  url: "https://liqianyan.com/cnm-bert/"

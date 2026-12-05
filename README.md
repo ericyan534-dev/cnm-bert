@@ -15,253 +15,89 @@
   <a href="https://liqianyan.com/cnm-bert/"><img src="https://img.shields.io/badge/paper-liqianyan.com-B22D22?style=flat-square&labelColor=17181A" alt="Paper" height="20"></a>
 </p>
 
-**A Drop-In Structural Embedding for Chinese Characters via Ideographic Description Sequences**
+CNM-BERT gives BERT the shape of every Chinese character it reads: each character's Ideographic Description Sequence becomes a tree, a small recursive network turns the tree into a vector, and that vector is fused into the token embedding, so a character that BERT's vocabulary maps to `[UNK]` still arrives with its components and their layout. This repository is the code for the paper [CNM-BERT: A Drop-In Structural Embedding for Chinese Characters via Ideographic Description Sequences](https://liqianyan.com/cnm-bert/) by Liqian Yan and Thomas Sing-wing Wu.
 
-Reference implementation of the **Compositional Network Model (CNM)** — a lightweight
-augmentation that injects *discrete* sub-character structure into Transformer encoders
-without modifying the backbone, vocabulary, or output space.
+<p align="center">
+  <img src=".github/assets/tree.svg" alt="The canonical IDS tree of 繭: ⿱ over 艹 and ⿵, which encloses 冂 around ⿲ of 糹, 丨 and 虫" width="420">
+</p>
 
-> **Status:** Manuscript submitted to **ACL Rolling Review, 2027**.
-> Liqian Yan and Thomas Sing-wing Wu (equal contribution).
-> Affiliations: Shanghai Starriver Bilingual School · LinkScape.
-> Results below are those reported in the submitted manuscript.
+The tree above is the one the model reads for 繭 (cocoon), drawn from the structure table by `python scripts/draw_tree.py 繭`. Leaves are components, each embedded and normalised; every operator node combines its children with an operator-conditioned layer and a residual mean (Eqs. 1 to 4 of the paper). The encoder runs once per distinct character in a batch, and the Transformer above it is BERT's, unchanged.
 
----
+## Install
 
-## Motivation
-
-Token-based encoders like BERT treat Chinese characters as atomic identifiers, discarding
-their recursive orthographic structure. Models must therefore learn character semantics
-indirectly through contextual co-occurrence — and that indirection falls hardest on the
-**long tail**: rare characters receive few gradient updates, and standard embedding tables
-cannot share parameters across orthographically related characters.
-
-This limitation is **architectural, not scale-bound**. Adding parameters or pre-training
-data cannot recover information the input interface has already discarded: an
-out-of-vocabulary (`[UNK]`) character stays opaque regardless of model size.
-
-CNM addresses this at the embedding interface. It canonicalizes **Ideographic Description
-Sequences (IDS)** into rooted parse trees, encodes each character with a recursive
-**Tree-MLP**, and fuses the resulting structural embedding into the standard BERT
-embedding layer. Because the structure is symbolic and computed once per *unique character
-per batch*, the overhead is roughly **5% training time**.
-
-```
-Input: character sequence
-        │
-        ├── Character Embedding ──────┐
-        │                             ├── Fusion Layer ── Transformer Backbone ── MLM Head
-        └── Tree-MLP Encoder ─────────┘   (LayerNorm)     (12/24 layers,          (same 21,128
-            (IDS parse tree)                               identical to BERT)      vocabulary)
+```bash
+git clone https://github.com/ericyan534-dev/cnm-bert.git && cd cnm-bert
+pip install -e .
+python scripts/build_structure.py   # downloads BabelStone IDS.TXT (2025-06-27, sha256 checked) and writes data/structure.tsv
 ```
 
-The Transformer backbone, vocabulary, and output head remain **identical to vanilla BERT**,
-so CNM-BERT is a drop-in replacement in standard fine-tuning pipelines.
+The structure table is deterministic: the same IDS file gives the same bytes on every run and every hash seed. Of the 97,680 ideographs in the file, 96,604 receive a canonical tree over a vocabulary of 5,000 components, and the remaining 1,076 use the learned `s_unk` embedding.
 
----
+## Use it
 
-## Results
+```python
+from cnm_bert import CNMBertModel
+from cnm_bert.build import from_bert
 
-All baselines were **re-run from official HuggingFace checkpoints under a single identical
-protocol** (five seeds, same grid, same hardware); reproduced baseline numbers fall within
-±0.1 of published values on most tasks.
+model, tokenizer = from_bert(CNMBertModel, "bert-base-chinese", "data/structure.tsv")
+batch = tokenizer(["蠶吐絲作繭", "瀓"], padding=True, return_tensors="pt")
+print(model(**batch).last_hidden_state.shape)  # torch.Size([2, 7, 768])
+```
 
-### Primary: structural probing on CCD
+The tokenizer is BERT's, with one extra output, `struct_ids`, read from the raw string: 瀓 is `[UNK]` to `bert-base-chinese` and still gets its own tree. A trained checkpoint saves and loads through `AutoModel`, `AutoModelForMaskedLM`, the four task heads and `AutoTokenizer` once `cnm_bert` is imported.
 
-The Chinese Character Dataset (CCD; Wu et al., 2025) is an external diagnostic benchmark
-for sub-character understanding. On the **OOV slice** — characters mapping to `[UNK]` under
-the model's tokenizer — token-only baselines collapse to near chance:
+## Run the experiments
 
-| Model | Structure F1 (OOV) | Radical F1 (OOV) |
-|---|---|---|
-| Token-only baselines | ≤ 14.0 | ≤ 7.4 |
-| SubChar-Wubi | 65.2 | 45.0 |
-| ChineseBERT (strongest visual baseline) | 66.2 | 48.4 |
-| **CNM-BERT (ours)** | **76.0** | **56.1** |
+Each experiment is one command and one config. Every config has a smoke counterpart that runs in minutes on a laptop.
 
-That is **+9.8 Structure** and **+7.7 Radical** over the strongest baseline (ChineseBERT),
-and +10.8 / +11.1 over SubChar-Wubi.
-
-Critically, the gain *grows* with distributional shift — the qualitative signature of an
-architectural prior rather than a scaling artifact:
-
-| Split | Structure gain over strongest baseline |
+| Paper | Command |
 |---|---|
-| IID | +1.3 |
-| Long-tail | +4.0 |
-| OOV | +9.8 |
+| Pre-training corpus (§4.2) | `python scripts/prepare_corpus.py --config configs/corpus.yaml` |
+| Pre-training, base and large (§3.5, §4.4) | `torchrun --nproc_per_node 8 scripts/pretrain.py --config configs/pretrain/base.yaml` (or `large.yaml`) |
+| Ablations, Table 4 | the same command with `baseline-wwm.yaml`, `structure-only.yaml`, `loss-only.yaml` or `flat-fusion.yaml` |
+| Controlled BERT re-training (§4.1) | the same command with `baseline-bert.yaml` |
+| CLUE, MRC and NER, Tables 2 and 3 | `python scripts/finetune.py --config configs/finetune/clue.yaml --model outputs/pretrain/base/final` |
+| CCD structural probing, Table 1 | `python scripts/probe_ccd.py --config configs/probe/ccd.yaml --model outputs/pretrain/base/final` |
+| Parameters and throughput (§5.5) | `python scripts/benchmark.py --bert bert-base-chinese` |
 
-On visual stroke metrics ChineseBERT remains best, consistent with its pixel-based design.
-CNM-BERT and ChineseBERT capture genuinely complementary signals.
+`configs/pretrain/base.yaml` holds the whole recipe: LAMB at a peak learning rate of 1e-4 with 10,000 warm-up steps, 1,000,000 steps at an effective batch of 256 (512 for large), FP16, weight decay 0.01 and λ = 0.1 for the auxiliary loss. The fine-tuning script runs every task over the learning rates {1, 2, 3, 5}e-5 and seeds 42 to 46 with early stopping on dev, then writes dev means, test scores where labels are public, and CLUE submission files to `outputs/finetune`. It takes any encoder on the Hub as `--model`, so released baselines go through the same protocol. The probe expects CCD as JSON lines in the format described at the top of `scripts/probe_ccd.py`; NER expects character-per-line BIO files for MSRA, OntoNotes 4.0 and Weibo under `data/ner`.
 
-### Secondary: general NLU
+The structural pathway of the base model adds these parameters, as printed by `scripts/benchmark.py`:
 
-CNM-BERT achieves the best CLUE average at both scales, establishing that structural
-injection is a strict refinement of the token interface — specialized OOV robustness
-**without** downstream regression.
+| Part | Parameters |
+|---|---|
+| Component table, 5,000 × 256 | 1,280,000 |
+| Operator table, 16 × 256 | 4,096 |
+| Binary and ternary Tree-MLP layers | 459,264 |
+| Fusion projection, 768 × 1,024 + 768 | 787,200 |
+| `s_null` and `s_unk` | 512 |
+| LayerNorms | 2,560 |
+| **Total** | **2,533,632** |
 
-| Scale | CLUE avg | vs. strongest external baseline | vs. matched-recipe MacBERT / BERT |
-|---|---|---|---|
-| base | **71.03** | +0.18 | +0.50 / +2.69 |
-| large | **73.56** | +0.19 | — |
+## Repository
 
-Margins over the strongest external baseline are small but consistent across five
-fine-tuning seeds and both scales. Also evaluated on MRC (CMRC 2018, DRCD, C³) and NER
-(MSRA, OntoNotes 4.0, Weibo).
-
----
-
-## Installation
-
-Requires Python 3.10–3.11 and PyTorch ≥ 2.2.
+`src/cnm_bert` is the library: IDS canonicalisation (`ids.py`), the model and its Hugging Face heads, the tokenizer, whole-word masking and LAMB. `scripts` holds one file per experiment, `configs` their settings, and `tests` checks every equation against a direct implementation, plus each command end to end on small synthetic inputs. `docs/ALIGNMENT.md` maps every statement of the paper's method to the line that implements it and the test that pins it.
 
 ```bash
-git clone https://github.com/ericyan534-dev/cnm-bert.git
-cd cnm-bert
-
-# conda (recommended — matches the training environment)
-conda env create -f environment.yml
-conda activate cnm
-
-# or pip
-pip install -e ".[dev]"
-```
-
-## Quickstart
-
-### 1. Build the IDS structural vocabulary
-
-IDS decompositions come from the [BabelStone IDS database](https://babelstone.co.uk/CJK/IDS.TXT),
-covering 97,680 CJK Unified Ideographs.
-
-```bash
-python scripts/download_ids.py --output-dir data/ids
-python scripts/prepare_ids.py \
-    --ids-file data/ids/ids_parsed.json \
-    --output-dir data/ids \
-    --max-depth 6
-```
-
-Produces `data/ids/cnm_vocab.json`: a ~5K-component, 12-operator vocabulary with trees of
-maximum depth 6. The ~3% of characters without a valid IDS entry fall back to a learnable
-embedding.
-
-### 2. Prepare the pre-training corpus
-
-```bash
-python scripts/prepare_corpus.py --wiki-dump <path-to-dump> --output-dir data/corpus
-```
-
-### 3. Pre-train
-
-```bash
-python scripts/pretrain.py \
-    --train_file data/corpus \
-    --cnm_vocab_path data/ids/cnm_vocab.json \
-    --pretrained_bert bert-base-chinese \
-    --output_dir outputs/pretrain \
-    --mlm_probability 0.15 \
-    --aux_loss_weight 0.1 \
-    --fp16
-```
-
-For multi-GPU training, `scripts/train_8gpu.sh` wraps this in a `torchrun` + tmux session
-(8 GPUs, per-device batch 32, gradient accumulation 8).
-
-### 4. Fine-tune and evaluate
-
-```bash
-python scripts/finetune.py \
-    --model_path outputs/pretrain \
-    --task_name tnews \
-    --output_dir outputs/finetune-tnews
-
-python scripts/evaluate.py --model_path outputs/finetune-tnews --all_tasks
-```
-
-### Tests
-
-```bash
-pytest            # unit tests for the model and Tree-MLP
-ruff check .      # lint
-mypy src/         # type check
-```
-
----
-
-## Method
-
-**Structural representation.** Each Han character is represented by an IDS parse tree whose
-internal nodes are Ideographic Description Characters (binary/ternary layout operators) and
-whose leaves are Unicode component codepoints. Because IDS decompositions are not unique,
-CNM applies a deterministic **canonicalization** — discarding private-use candidates,
-resolving intermediate aliases to atomic components, and tie-breaking by tree depth,
-operator frequency, node count, and a stable operator hash.
-
-**Tree-MLP encoder.** Structural embeddings are computed bottom-up: leaves embed their
-component, internal nodes apply an operator-conditioned MLP with a bounded residual path,
-and the root hidden state becomes the character's structural embedding.
-
-**Fusion.** The token embedding and structural embedding are concatenated and linearly
-projected back to hidden size, then added to position and segment embeddings as in BERT.
-The fusion layer is initialized with Identity+Zero weights to preserve pre-trained
-representations at initialization.
-
-**Objective.** Whole-Word-Masked MLM at 15% corruption (80/10/10), with the same corruption
-pattern applied to aligned structural indices to prevent gold-structure leakage, plus an
-auxiliary component-prediction loss (λ = 0.1).
-
-**Efficiency.** Structural embeddings are computed only for the set of unique Han characters
-in the current batch and gathered back to token positions, reducing per-step structural
-computation from O(BT) tree evaluations to O(|V_batch|).
-
-## Training configuration
-
-| | base | large |
-|---|---|---|
-| Initialization | `bert-base-chinese` | `hfl/chinese-roberta-wwm-ext-large` |
-| Layers / hidden | 12 / 768 | 24 / 1024 |
-| Effective batch | 256 | 512 |
-| Hardware / time | 8×A100 80GB, ~7 days | 8×A100 80GB, ~14 days |
-
-Common: 1M steps, LAMB optimizer, peak LR 1×10⁻⁴, 10K warmup steps, FP16. Structural
-components use d_s = 256, hidden 512, max tree depth 6. Pre-training corpus is Chinese
-Wikipedia plus filtered CommonCrawl (≈4B tokens), with Jieba segmentation for WWM.
-
-## Repository layout
-
-```
-src/cnm/
-  data/        IDS parsing, canonicalization, tokenizer, tree construction, vocabulary
-  model/       CNM configuration, embeddings, Tree-MLP, modeling
-  training/    training arguments, losses, whole-word masking, trainer
-  evaluation/  CLUE evaluation
-scripts/       download_ids, prepare_ids, prepare_corpus, pretrain, finetune, evaluate
-configs/       pretrain.yaml, finetune.yaml, model configs
-tests/         model and Tree-MLP unit tests
+pip install -e ".[dev]" && pytest && ruff check . && mypy
 ```
 
 ## Citation
 
-If you use this work, please cite the manuscript:
-
 ```bibtex
-@misc{yan2027cnmbert,
+@misc{yan2026cnmbert,
   title  = {{CNM-BERT}: A Drop-In Structural Embedding for Chinese Characters
             via Ideographic Description Sequences},
   author = {Yan, Liqian and Wu, Thomas Sing-wing},
-  year   = {2027},
-  note   = {Manuscript submitted to ACL Rolling Review}
+  year   = {2026},
+  note   = {Under review at ACL Rolling Review},
+  url    = {https://liqianyan.com/cnm-bert/}
 }
 ```
 
-## License
+## Licence
 
-Licensed under the [Apache License 2.0](LICENSE).
-
-IDS data is derived from the [BabelStone IDS database](https://babelstone.co.uk/CJK/IDS.TXT)
-and remains subject to its own terms. Evaluation benchmarks (CCD, CLUE, CMRC, DRCD, C³,
-MSRA, OntoNotes, Weibo) are the property of their respective authors.
+Apache 2.0. The IDS data comes from Andrew West's [BabelStone IDS database](https://babelstone.co.uk/CJK/IDS.TXT), and the evaluation datasets belong to their authors.
 
 <p align="center">
 <picture>

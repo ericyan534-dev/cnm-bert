@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="544" height="580" viewBox="0 0 544 580">
+<style>text{font-family:'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif;text-anchor:middle;dominant-baseline:central;fill:#17181a}line{stroke:#8a8d91;stroke-width:1.5}circle{fill:#fff;stroke:#b22d22;stroke-width:2}.leaf{fill:#f6f1ee;stroke:#17181a}.caption{font-size:15px;fill:#5b5e63}@media (prefers-color-scheme:dark){text{fill:#eceae6}circle{fill:#17181a}.leaf{fill:#26282b;stroke:#eceae6}.caption{fill:#a9abae}}</style>
+<text x="176" y="40" font-size="44">繭</text>
+<line x1="176" y1="70" x2="176" y2="124"/>
+<line x1="368" y1="396" x2="272" y2="454"/>
+<line x1="368" y1="396" x2="368" y2="454"/>
+<line x1="368" y1="396" x2="464" y2="454"/>
+<line x1="272" y1="286" x2="176" y2="344"/>
+<line x1="272" y1="286" x2="368" y2="344"/>
+<line x1="176" y1="176" x2="80" y2="234"/>
+<line x1="176" y1="176" x2="272" y2="234"/>
+<circle cx="80" cy="260" r="26" class="leaf"/>
+<text x="80" y="260" font-size="28">艹</text>
+<circle cx="176" cy="370" r="26" class="leaf"/>
+<text x="176" y="370" font-size="28">冂</text>
+<circle cx="272" cy="480" r="26" class="leaf"/>
+<text x="272" y="480" font-size="28">糹</text>
+<circle cx="368" cy="480" r="26" class="leaf"/>
+<text x="368" y="480" font-size="28">丨</text>
+<circle cx="464" cy="480" r="26" class="leaf"/>
+<text x="464" y="480" font-size="28">虫</text>
+<circle cx="368" cy="370" r="26"/>
+<text x="368" y="370" font-size="28">⿲</text>
+<circle cx="272" cy="260" r="26"/>
+<text x="272" y="260" font-size="28">⿵</text>
+<circle cx="176" cy="150" r="26"/>
+<text x="176" y="150" font-size="28">⿱</text>
+<text class="caption" x="272" y="550">繭 = ⿱艹⿵冂⿲糹丨虫</text>
+</svg>

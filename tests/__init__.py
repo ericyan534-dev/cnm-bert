@@ -1,1 +1,0 @@
-"""Tests for CNM package."""

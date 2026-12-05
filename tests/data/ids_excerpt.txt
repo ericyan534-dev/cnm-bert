@@ -1,0 +1,320 @@
+# Excerpt of BabelStone IDS.TXT (2025-06-27, https://babelstone.co.uk/CJK/IDS.TXT): the numbered-alias table and the entries reachable from the test sentences.
+#	{1}	bottom of 廌焉舃 (F2A5 )	⿹⿺㇉一灬
+#	{2}	top of 免象 (F0CF )	⿱⺈𫩏
+#	{3}	top of 夐 (F2A7 )	⿱⺈⿵冂人
+#	{4}	top of 䝉𫎇 (F313 )	⿱⿻⿰丨丨丷冖
+#	{5}	left of 叚 (F2A9 )	？
+#	{6}	left of 段 (F2AA )	？
+#	{7}	top of 專惠 (F4F3 )	？
+#	{8}	right of 扥 (F2AB )	⿻⿱㇒一乚
+#	{9}	right of 𪟳𪝪 (F2AC )	⿱⿰㇒㇖丨
+#	{10}	right of 巩 [T source glyph] (F2A8 )	⿻⿻㇈丿丶
+#	{11}	bottom of 軣 (F2AD )	⿰⿱丶㇀⿱㇒丶
+#	{12}	right of 龍 (F2AE )	？
+#	{13}	outside of 虍 (F29F )	⿸⿰丿⿱⺊⺂七
+#	{14}	top of 𡕡 (F2B0 )	？
+#	{15}	bottom-right of 旅 (F2B1 )	⿻𱍸㇒
+#	{16}	bottom of 鼠 (F31A )	⿲⿺𠄌⺀⿺𠄌⺀㇂
+#	{17}	left of 剆 [G source glyph] (F2B3 )	？
+#	{18}	left of 即 (F2B4 )	？
+#	{19}	right of 㤤 (F2B5 )	？
+#	{20}	right of 執 [G source glyph] (F5EE )	丸
+#	{21}	top of 祭豋 (F101 )	？
+#	{22}	outside of 与 (F2E6 )	⿺㇉一
+#	{23}	inside of 與 (F2E9 )	？
+#	{24}	right of 水 (F2F2 )	？
+#	{25}	bottom (legs) of 喪 (F2F4 )	？
+#	{26}	top of 韲 (F2BA )	？
+#	{27}	bottom of 𤣥 (F2BB )	？
+#	{28}	outside of 武貮 (F2BC )	⿻弋一
+#	{29}	outside of 幾畿 (F2BD )	⿻弋𢆶
+#	{30}	top of 彔 (F2F5 )	？
+#	{31}	bottom of 卥 (F2BF )	⿴囗⿻𰀪丶
+#	{32}	top of 𣓝 (F5FD )	⿱⿻𠮛⿰丨丨冖
+#	{33}	bottom of 雋 (F2C1 )	？
+#	{34}	bottom of 䇖 (F2B2 )	⿹勹丿
+#	{35}	right of 𠖵 (F2C3 )	⿻几𠄠
+#	{36}	top of 𠢘㥑 (F2C4 )	
+#	{37}	top of 睿 (F2B6 )	⿱⺊冖
+#	{38}	top of 橐 (F2B9 )	⿱𰀉冖
+#	{39}	left of 卬 (F2C7 )	？
+#	{40}	right of 𩤷 (F2C8 )	？
+#	{41}	left of 𠜂 [T-form of 𠕋] (F2C6 )	⿻𦉫𠄠
+#	{42}	top of 录 (F2D4 )	彐
+#	{43}	top of 㚑 (F2A4 )	⺕
+#	{44}	top of 孛 (F2C9 )	⿱十冖
+#	{45}	left of 北 [G source glyph] (F5FB )	？
+#	{46}	bottom of 竜 (EC30 )	⿻日乚
+#	{47}	outside of 鳥島 (F2CA )	？
+#	{48}	bottom of 年 [J-form of 㐄] (F5FC )	㐄
+#	{49}	left of 帅 (F2D2 )	⿰丨丿
+#	{50}	top right of 叚 (F319 )	？
+#	{51}	outside of 馬 (F2CB )	？
+#	{52}	outside of 马 (F2E8 )	？
+#	{53}	outside of 鸟岛 (F2E7 )	？
+#	{54}	outside of 烏 (F2FA )	？
+#	{55}	outside of 鹿慶 (F2D0 )	？
+#	{56}	top of 無 (F2CF )	？
+#	{57}	outside of 在 (F2CE )	？
+#	{58}	top left of 留 (F2CD )	⿰{39}丶
+#	{59}	bottom of 舄 (F13C )	？
+#	{60}	outside of 龜 [H source glyph] (F5F6 )	？
+#	{61}	outside of 臧 (F5F0 )	？
+#	{62}	bottom of 華 (F13D )	？
+#	{63}	
+#	{64}	bottom left of 龜 [G source glyph] (F314 )	？
+#	{65}	bottom right of 龜 [G source glyph] (F318 )	？
+#	{66}	bottom right of 𪚴 (F31B )	？
+#	{67}	middle of 髙 and 𠅘 (F2F7 )	⿴⿰丨丨𠄠
+#	{68}	top of 黑 (F5F4 )	？
+#	{69}	outside of 戠 (F5F5 )	？
+#	{70}	inside of 虛 (F2D1 )	？
+#	{71}	left of 𦥑 (F5FE )	？
+#	{72}	left of 印 [G source glyph] (F5FF )	？
+#	{73}	top of 具 (ECE0 )	⿴𠀃三
+#	{74}	middle of 鄕 [J source glyph] (ECE1 )	？
+#	{75}	bottom left of 爵 [K source glyph] (ECE2 )	？
+#	{76}	top of 長 (ECE3 )	？
+#	{77}	top of 㒫 (ECE4 )	？
+#	{78}	亜 without the top stroke (ECE5 )	⿱⿻口⿰丨丨一
+#	{79}	亞 without the top stroke (F5E1 )	？
+#	{80}	top of 罙 [G source glyph] (ECE6 )	⿱冖八
+#	{81}	inner part of 𮭷 (ECE7 )	？
+#	{82}	top of 書 (F2E3 )	⿱𦘒一
+#	{83}	top of 帝 (ECE9 )	⿳亠丷冖
+#	{84}	厂 with hooked stroke (ECEA )	⿰丿乛
+#	{85}	广 with hooked stroke (ECEB )	⿰丿⿱丶乛
+#	{86}	first three strokes of 灬 (ECEC )	⿲丶丶丶
+#	{87}	top of 亭 (ECED )	⿳亠口冖
+#	{88}	top of 合 (ECEE )	⿵𠆢一
+#	{89}	outside of 𪚧 (F5F7 )	？
+#	{90}	core of 龜 [G source glyph] (F5F8 )	？
+#	{91}	core of 黽 (F5F9 )	？
+#	{92}	core of 𪚧 (F5FA )	？
+#	{93}	right of 縄 (ECEF )	⿻昌乚
+#	{94}	top of 其 (ECF0 )	？
+#	{95}	bottom of 𢀞 (ECF1 )	⿻尸一
+#	{96}	outside of 𭾐 (ECF2 )	？
+#	{97}	bottom right of 𮊫 or right of 戠 without horizontal stroke (ECF3 )	？
+#	{98}	top of 曹 (F5DE )	⿻一曲
+#	{99}	top of 𢘼 (ECF5 )	⿻𦉫𠄠
+#	{100}	之 without top stroke (F3BE )	？
+#	{101}	left of 癶 (ECF6 )	？
+#	{102}	right of 癶 (ECF7 )	？
+#	{103}	top right of 祭 (ECF8 )	？
+#	{104}	top right of 𥋮 (ECF9 )	？
+#	{105}	top right of 𨄛 (ECFA )	？
+#	{106}	top of 𡛹 (ECFB )	？
+#	{107}	middle of 𡙌 (ECFC )	？
+#	{108}	top of 冎 [G source glyph] (ECFD )	？
+#	{109}	left of 刋 (ECFE )	⿻⿱㇒一丿
+#	{110}	outside of 𭁟 (F29E )	冂
+#	{111}	inside of 𭁟 (EF31 )	？
+#	{112}	outside of 𦥓 (EF32 )	？
+#	{113}	bottom of 𠕉 (EF33 )	⿵冂八
+#	{114}	top of 坴 [G source glyph] (EF34 )	⿱土八
+#	{115}	top of 𫭣 (EF35 )	⿻𰀪⺀
+#	{116}	inside top of 鹿慶 (EF36 )	？
+#	{117}	inside of 𠣏 [G source glyph] (EF37 )	⿺𠃊⺊
+#	{118}	outside of 𠁅 (ECFF )	？
+#	{119}	right of 𥛈 (F2E5 )	⿻己⿱工工
+#	{120}	right of 𤛒 without 口 (F2CC )	⿻弓⿱{50}匚
+#	{121}	top of 𣬋 (F5DF )	⿱⺈罒
+#	{122}	bottom of 宐 (F5E3 )	？
+U+3405	㐅	^㐅$(GTJ)
+U+353E	㔾	^㔾$(GHTJK)
+U+4491	䒑	^⿱丷一$(HJ)
+U+45B5	䖵	^⿰虫虫$(GTP)
+U+4E00	一	^一$(GHTJKPV)
+U+4E01	丁	^⿱一亅$(GHTJKPV)
+U+4E03	七	^〾⿻一乚$(GHJKPV)	^〾⿻一㇄$(T)
+U+4E04	丄	^⿱丨一$(GHTJ)	^㇯上一$(X)
+U+4E05	丅	^⿱一丨$(GTJ)	^㇯下丶$(X)
+U+4E06	丆	^⿱一丿$(GK)	^⿱一㇒$(X)
+U+4E0A	上	^⿱⺊一$(GHTJKPV)
+U+4E0B	下	^⿱一卜$(GHTJKPV)
+U+4E0D	不	^⿸丆⿰丨丶$(GHTJKP)	^⿻丆卜$(V)
+U+4E28	丨	^丨$(GHTJKP)
+U+4E2D	中	^⿻口丨$(GHTJKPV)
+U+4E36	丶	^丶$(GHTJKP)
+U+4E37	丷	^⿰丶㇒$(GHK)
+U+4E3F	丿	^丿$(GHTJKPV)
+U+4E41	乁	^乁$(GTJK)
+U+4E42	乂	^乂$(GHTJKPV)
+U+4E5A	乚	^乚$(GHTJ)
+U+4E5B	乛	^乛$(GHK)
+U+4E5D	九	^九$(GHTJKPV)
+U+4E85	亅	^亅$(GHTJKP)
+U+4E86	了	^⿱乛亅$(GHTJKPV)
+U+4E8C	二	^⿱一一$(GHTJKPV)	*U+4E8C≠U+2011E≠U+2011F≠U+20120
+U+4E8D	亍	^⿱一丁$(GHTJKPV)
+U+4E94	五	^⿱一𫝀$(GHTJKPV)
+U+4EA0	亠	^⿱丶一$(GHTKP)	^⿱丨一$(J[K])
+U+4EAC	京	^⿱亠𱒃$(GHTJKPV)
+U+4EBA	人	^人$(GHTJKPV)
+U+4EBB	亻	^⿱㇒丨$(GHJK)
+U+4F96	侖	^⿱{88}𠕁$(GHTJKPV)
+U+5011	們	^⿰亻門$(GHTJKPV)
+U+513F	儿	^⿰丿乚$(GHTJKP)
+U+5142	兂	^⿸⿻⿱一𠃋丿乚$(GT)	^⿻⿸⿻二丿乚丨$(J)
+U+5153	兓	^⿰旡旡$(G[H][V][U][B])	^⿰兂兂$(TJK)
+U+5165	入	^入$(GHTJKPV)
+U+5169	兩	^⿻丅⿵冂𠓜$(GHTJKPV)
+U+516B	八	^⿰丿㇏$(GHT)	^⿰丿乁$(JKPV)
+U+516C	公	^⿱八厶$(GHTJKPV)
+U+5182	冂	^冂$(GHTJKP)
+U+5184	冄	^⿻冂𠄠$(GMTJKP)
+U+5189	冉	^⿻冂土$(GHTJKPV)
+U+5193	冓	^⿱𠀎冉$(GHTJKP)
+U+5196	冖	^冖$(GHTJKP)
+U+51E0	几	^⿰丿㇈$(GHTJKPV)
+U+51F5	凵	^凵$(GHTJKP)
+U+51FA	出	^⿱屮凵$(GHTJKPV)
+U+5315	匕	^⿺乚㇒$(GHJKP)	^⿺乚一$(T)
+U+5317	北	^⿰{45}匕$(GHTJKPV)
+U+531A	匚	^匚$(GHTJKP)
+U+5341	十	^⿻一丨$(GHTJKPV)	*U+5341≠U+2C09B
+U+5344	卄	^⿻一⿰丨丨$(GTKP)
+U+535C	卜	^卜$(GHTJKPV)
+U+535D	卝	^⿰⿾⺊⺊$(GHTKP)
+U+53B6	厶	^⿰𠃋丶$(GHTJKP)
+U+53BB	去	^⿱土厶$(GHTJKPV)
+U+53E3	口	^口$(GHTJKPV)
+U+5409	吉	^⿱士口$(GHTJKPV)
+U+540C	同	^⿵冂𠮛$(GHTJKPV)
+U+543E	吾	^⿱五口$(GHTJKPV)
+U+56D7	囗	^囗$(GHTJKP)
+U+5712	園	^⿴囗袁$(GHTJKPV)
+U+571F	土	^⿱十一$(GHTJKPV)
+U+5728	在	^⿸{57}土$(GHTJKPV)
+U+58EB	士	^⿻一丄$(GHTJKPV)	^⿱十一$(X)
+U+58EC	壬	^⿱㇒士$(GJKPV)	^⿱一士$(HT)
+U+5915	夕	^⿴𠂊丶$(GHTJKPV)
+U+5917	夗	^⿰夕㔾$(GHTK)
+U+5927	大	^⿻一人$(GHTJKPV)
+U+5929	天	^⿱一大$(GHTJKPV)
+U+5973	女	^女$(GHTJKPV)
+U+597D	好	^⿰女子$(GHTJKPV)
+U+5B50	子	^⿻了一$(GHTJKPV)
+U+5B57	字	^⿱宀子$(GHTJKPV)
+U+5B78	學	^⿱𦥯子$(GHTJKPV)
+U+5B80	宀	^⿱丶冖$(GHTJKP)
+U+5B9B	宛	^⿱宀夗$(GHTJKPV)
+U+5BB6	家	^⿱宀豕$(GHTJKPV)
+U+5C0F	小	^⿲㇒亅丶$(GHTJKPV)
+U+5C22	尢	^⿸𠂇乚$(GHTJKP)
+U+5C38	尸	^⿰丿{50}$(GHTJKPV)
+U+5C48	屈	^⿸尸出$(GHTJKPV)
+U+5C6E	屮	^⿻凵丨$(GHTK)	^⿻凵丿$(JP)	*U+5C6E(J)=U+4DB9
+U+5C71	山	^⿶凵丨$(GHTJKPV)
+U+5E72	干	^⿱一十$(GHTJKPV)
+U+5E7A	幺	^幺$(GHTJKP)
+U+5EFE	廾	^⿻一⿰丿丨$(GHTJKPV)
+U+5EFF	廿	^⿱卄一$(GHTJKP)
+U+5F00	开	^⿱一廾$(GTJ)
+U+5F0B	弋	^⿺𫠠丶$(GHTJKPV)
+U+5F73	彳	^⿱𰀪丨$(GHTJKP)	^⿱㇒亻$(X)
+U+5F88	很	^⿰彳艮$(GHTJKP)
+U+5FB5	徵	^⿰彳𢽠$(GHTJKPV)
+U+6208	戈	^⿺𭠍丶$(GHTJKPV)
+U+6211	我	^⿻⿱㇒扌{97}$(GHTJKPV)	^〾⿰⿱㇒扌戈$(X)
+U+624C	扌	^⿻𬺰㇀$(GHTJK)
+U+624D	才	^⿹𬺰㇒$(GHTPV)	^⿻𬺰㇒$(JK)
+U+6535	攵	^攵$(GHTJK)
+U+65E0	无	^⿱一尢$(GHTJKP)
+U+65E1	旡	^⿱一⿸⿻𠃋丿乚$(GHTP)	^⿻无丨$(JK)
+U+65E5	日	^⿴囗一$(GHTJKPV)
+U+660E	明	^⿰日月$(GHTJKPV)
+U+66F0	曰	^曰$(GHTJKPV)
+U+6701	朁	^⿱兓日$(G[V][B])	^⿱兓曰$(H)	^⿱⿰旡旡日$(TKP)	^⿱兓日$(J)
+U+6703	會	^⿱{88}𭥴$(GTJKPV)	^⿱{88}⿱⿻𫩏丷曰$(H)
+U+6708	月	^⿵⺆二$(GHTJKPV)
+U+6709	有	^⿸𠂇⺝$(GHJKPV[S])	^⿸𠂇月$([M]T)
+U+6728	木	^⿻十𠆢$(GHTJKPV)
+U+6772	杲	^⿱日木$(GHTJKPV)
+U+6773	杳	^⿱木日$(GHTJKP)
+U+69CB	構	^⿰木冓$(GHTJKPV)	^⿰木⿱龷冄$(U)
+U+6C14	气	^⿳𠂉一⺄$(GHTJKP)
+U+6C23	氣	^⿹气米$(GHTJKPV)
+U+6C35	氵	^氵$(GHJKP)
+U+6E68	湨	^⿰氵狊$(GHTJKPV)
+U+6F22	漢	^⿰氵𦰩$(GHTJKPV)
+U+7013	瀓	^⿰氵徵$(GTKP)
+U+706C	灬	^灬$(GHTJKP)
+U+723B	爻	^⿱㐅乂$(GHTJKPV)
+U+725B	牛	^⿰㇒𰀁$(GHTJKPV)
+U+72AC	犬	^⿺大丶$(GHTJKPV)
+U+72CA	狊	^⿱目犬$(GHTKP)
+U+738B	王	^⿱一土$(GHTJKPV)
+U+76EE	目	^⿴囗𠄠$(GHTJKPV)
+U+77F3	石	^⿸丆口$(GHTJKPV)
+U+7814	研	^⿰石开$(GHTJKPV)
+U+7A74	穴	^⿱宀八$(GHTJKPV)
+U+7A76	究	^⿱穴九$(G)	^⿱⿱宀儿九$(HTJKPV)
+U+7ACB	立	^⿱亠䒑$(GHTJKPV)	^⿱丶𰀆$(X)
+U+7C73	米	^⿻丷木$(GHTJKPV)
+U+7CF8	糸	^⿱幺小$(GHT)	^⿱幺𡭔$(JKP)
+U+7CF9	糹	^⿱幺{86}$(G)	^⿱幺⿲丶丶丶$(H)
+U+7D50	結	^⿰糹吉$(GHTV)	^⿰糸吉$(JKP)
+U+7E6D	繭	^⿱艹⿵冂⿲糹丨虫$(GV)	^⿱卝⿵冂⿲糸丨虫$(HT)	^⿱艹⿵冂⿲糸丨虫$(JKP)
+U+81FC	臼	^⿴{112}⿰一一$(GHTJKPV)
+U+8207	與	^⿳⿴𦥑{23}一八$(GHTJKPV)
+U+8209	舉	^⿱與𰀁$(GHTJKPV)
+U+826E	艮	^⿸⿰𠄌𫜹{24}$(GHTJKPV)
+U+8279	艹	^⿻一⿰丨丨$(GJ)	^⿰十十$(HTK)
+U+864D	虍	^⿸{13}七$(GTJKP)	^⿸{13}〾⿻一㇄$(H)
+U+864E	虎	^⿸虍几$(GPV[B])	^⿸虍儿$(HTJK)
+U+866B	虫	^⿱中⿰㇀丶$(GHTJKPV)
+U+8836	蠶	^⿱朁䖵$(GHTJKPV)
+U+884C	行	^⿰彳亍$(GHTJKPV)
+U+8881	袁	^⿱𠮷𧘇$(GHTJKP)
+U+8A00	言	^⿳亠二口$(GHTJKPV)
+U+8A01	訁	^言$(G)
+U+8A9E	語	^⿰訁吾$(GHTJKPV)
+U+8AD6	論	^⿰訁侖$(GHTJKPV)
+U+8C55	豕	^⿱一𧰨$(GHTJKPV)
+U+8F9B	辛	^⿱立十$(GHTJKPV)	^⿱亠𢆉$(X)
+U+8FAF	辯	^⿲辛言辛$(GHTJKP)
+U+9580	門	^⿰𠁣𠃛$(GHTJKPV)
+U+9ED1	黑	^⿱{68}灬$(GHTJKPV)
+U+9EE6	黦	^⿰黑宛$(GHTKP)
+U+9F20	鼠	^⿱臼{16}$(GHTJKP)
+U+9F8D	龍	^⿰𦚏{12}$(GHJKPV)	^⿰⿱立⺼{12}$(T)
+U+9FB7	龷	^⿱卄一$(GU)
+U+2000E	𠀎	^⿱⿻𠄠⿰丨丨一$(GV)
+U+20063	𠁣	^⿰丨𫜹$(G)
+U+20087	𠂇	^⿻一丿$(GT)	^⿻㇒一$(H)
+U+20089	𠂉	^⿰㇒一$(GJV)
+U+2008A	𠂊	^⿰丿㇇$(HKV)
+U+200CB	𠃋	^𠃋$(GHT)
+U+200DB	𠃛	^⿰𰀄亅$(G)
+U+2010C	𠄌	^𠄌$(GHT)
+U+20120	𠄠	^⿱一一$(T)	*U+20120≠U+4E8C≠U+2011E≠U+2011F
+U+201A2	𠆢	^𠆢$(J)
+U+204DC	𠓜	^⿰入入$(GT)
+U+20541	𠕁	^⿵冂卄$(GT)
+U+20B9B	𠮛	^⿱一口$(GT)
+U+20BA1	𠮡	^⿱口二$(GT)
+U+20BB7	𠮷	^⿱土口$(T)
+U+21B54	𡭔	^⿲㇒丨丶$(G)
+U+22189	𢆉	^⿱丷干$(GTPV)
+U+22F60	𢽠	^⿰𱖔攵$(GV)	^⿰⿳山一壬攵$(T)
+U+2668F	𦚏	^⿱立⺝$(GV)
+U+26951	𦥑	^⿰{71}𫜹$(GHTJ)
+U+2696F	𦥯	^⿱⿴𦥑爻冖$(JU)
+U+26C29	𦰩	^⿱艹⿻𠮡人$(J)	^⿱廿⿻𠮡人$(U)
+U+27607	𧘇	^𧘇$(HV)
+U+27C28	𧰨	^㇯豕一$(GT)
+U+2B739	𫜹	^⿼{50}一$(MVU)	*U+2B739=U+5F50(GP);disunified from U+5F50 in Unicode 15.0
+U+2B740	𫝀	^㇯五一$(J)
+U+2B820	𫠠	^⿻一㇂$(T)	^㇯弋丶$(X)
+U+2BA4F	𫩏	^⿴囗丨$(GU)
+U+2CEB0	𬺰	^⿻一亅$(J)	^㇯才㇒$(X)
+U+2D80D	𭠍	^⿻𫠠㇒$(J)	^㇯戈丶$(X)
+U+2D974	𭥴	^⿱⿻𫩏丷日$(S)
+U+30001	𰀁	^⿻二丨$(VB)
+U+30004	𰀄	^⿷匚一$(S)
+U+30006	𰀆	^⿱一䒑$(B)
+U+3002A	𰀪	^⿱㇒㇒$(S)
+U+31483	𱒃	^⿱口小$(B)
+U+31594	𱖔	^⿳山一王$(B)

@@ -1,0 +1,104 @@
+辯 O
+論 O
+會 O
+在 O
+北 B-LOC
+京 I-LOC
+舉 O
+行 O
+。 O
+
+明 O
+天 O
+我 O
+們 O
+去 O
+公 B-LOC
+園 I-LOC
+。 O
+
+語 O
+言 O
+學 O
+家 O
+研 O
+究 O
+漢 O
+字 O
+。 O
+
+北 B-LOC
+京 I-LOC
+很 O
+好 O
+。 O
+
+辯 O
+論 O
+會 O
+在 O
+北 B-LOC
+京 I-LOC
+舉 O
+行 O
+。 O
+
+明 O
+天 O
+我 O
+們 O
+去 O
+公 B-LOC
+園 I-LOC
+。 O
+
+語 O
+言 O
+學 O
+家 O
+研 O
+究 O
+漢 O
+字 O
+。 O
+
+北 B-LOC
+京 I-LOC
+很 O
+好 O
+。 O
+
+辯 O
+論 O
+會 O
+在 O
+北 B-LOC
+京 I-LOC
+舉 O
+行 O
+。 O
+
+明 O
+天 O
+我 O
+們 O
+去 O
+公 B-LOC
+園 I-LOC
+。 O
+
+語 O
+言 O
+學 O
+家 O
+研 O
+究 O
+漢 O
+字 O
+。 O
+
+北 B-LOC
+京 I-LOC
+很 O
+好 O
+。 O

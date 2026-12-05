@@ -1,0 +1,182 @@
+{"char": "㐅", "structure": "single", "radicals": ["㐅"], "strokes": "丶一ノフ丶丶ノ丶", "stroke_count": 8, "tier": 3}
+{"char": "㔾", "structure": "single", "radicals": ["㔾"], "strokes": "丨フ丨ノ丨一フノフフ丨", "stroke_count": 11, "tier": 3}
+{"char": "䒑", "structure": "top-bottom", "radicals": ["丷", "一"], "strokes": "一ノ丶", "stroke_count": 3, "tier": 1}
+{"char": "䖵", "structure": "left-right", "radicals": ["虫", "虫"], "strokes": "丶ノフ丨フ丶丶", "stroke_count": 7, "tier": 3}
+{"char": "一", "structure": "single", "radicals": ["一"], "strokes": "フ一", "stroke_count": 2, "tier": 1}
+{"char": "丁", "structure": "top-bottom", "radicals": ["一", "亅"], "strokes": "一フ丶ノ丨ノ一丨", "stroke_count": 8, "tier": 2}
+{"char": "丄", "structure": "top-bottom", "radicals": ["丨", "一"], "strokes": "丨フ丶一一", "stroke_count": 5, "tier": 3}
+{"char": "丅", "structure": "top-bottom", "radicals": ["一", "丨"], "strokes": "丶一ノフノ一フノフ丨", "stroke_count": 10, "tier": 3}
+{"char": "丆", "structure": "top-bottom", "radicals": ["一", "丿"], "strokes": "一フ丶ノフ丨ノ丨丨", "stroke_count": 9, "tier": 2}
+{"char": "上", "structure": "top-bottom", "radicals": ["⺊", "一"], "strokes": "フノ", "stroke_count": 2, "tier": 4}
+{"char": "下", "structure": "top-bottom", "radicals": ["一", "卜"], "strokes": "一丨丨", "stroke_count": 3, "tier": 1}
+{"char": "不", "structure": "inlay", "radicals": ["丆", "卜"], "strokes": "フ丶フ", "stroke_count": 3, "tier": 3}
+{"char": "丨", "structure": "single", "radicals": ["丨"], "strokes": "丨丨フ丶フノ丶丶ノ一", "stroke_count": 10, "tier": 3}
+{"char": "中", "structure": "inlay", "radicals": ["口", "丨"], "strokes": "一丶フノ丨丨一ノ一丨ノ", "stroke_count": 11, "tier": 2}
+{"char": "丶", "structure": "single", "radicals": ["丶"], "strokes": "丶一一丨丨一フ", "stroke_count": 7, "tier": 1}
+{"char": "丷", "structure": "left-right", "radicals": ["丶", "㇒"], "strokes": "一丨", "stroke_count": 2, "tier": 1}
+{"char": "丿", "structure": "single", "radicals": ["丿"], "strokes": "一ノ一一フ一丨丨", "stroke_count": 8, "tier": 1}
+{"char": "乁", "structure": "single", "radicals": ["乁"], "strokes": "丨一一フ丶フ一ノ一", "stroke_count": 9, "tier": 2}
+{"char": "乂", "structure": "single", "radicals": ["乂"], "strokes": "ノノ丶", "stroke_count": 3, "tier": 2}
+{"char": "乚", "structure": "single", "radicals": ["乚"], "strokes": "フ丶", "stroke_count": 2, "tier": 1}
+{"char": "乛", "structure": "single", "radicals": ["乛"], "strokes": "一丶丨ノノ丶フ丨丨一丨", "stroke_count": 11, "tier": 2}
+{"char": "九", "structure": "single", "radicals": ["九"], "strokes": "フノ一フ丶丨一", "stroke_count": 7, "tier": 4}
+{"char": "亅", "structure": "single", "radicals": ["亅"], "strokes": "丶フフノノ丶ノ丨フ一丶一", "stroke_count": 12, "tier": 3}
+{"char": "了", "structure": "top-bottom", "radicals": ["乛", "亅"], "strokes": "フノ", "stroke_count": 2, "tier": 2}
+{"char": "二", "structure": "top-bottom", "radicals": ["一", "一"], "strokes": "丶ノフノノ", "stroke_count": 5, "tier": 2}
+{"char": "亍", "structure": "top-bottom", "radicals": ["一", "丁"], "strokes": "丶丶一一フ丨", "stroke_count": 6, "tier": 3}
+{"char": "五", "structure": "top-bottom", "radicals": ["一", "𫝀"], "strokes": "丨丨丶丶", "stroke_count": 4, "tier": 4}
+{"char": "亠", "structure": "top-bottom", "radicals": ["丶", "一"], "strokes": "丶フ", "stroke_count": 2, "tier": 4}
+{"char": "京", "structure": "top-bottom", "radicals": ["亠", "𱒃"], "strokes": "一丨丶一ノ丨丶フ丶フフ一", "stroke_count": 12, "tier": 1}
+{"char": "人", "structure": "single", "radicals": ["人"], "strokes": "ノノ丶一丶丨フ一丨", "stroke_count": 9, "tier": 1}
+{"char": "亻", "structure": "top-bottom", "radicals": ["㇒", "丨"], "strokes": "丶ノ一丨一一フフ", "stroke_count": 8, "tier": 1}
+{"char": "侖", "structure": "top-bottom", "radicals": ["⿵", "𠕁"], "strokes": "一フ丨ノノ", "stroke_count": 5, "tier": 2}
+{"char": "們", "structure": "left-right", "radicals": ["亻", "門"], "strokes": "丶丶一", "stroke_count": 3, "tier": 1}
+{"char": "儿", "structure": "left-right", "radicals": ["丿", "乚"], "strokes": "丶一ノ丨フノ", "stroke_count": 6, "tier": 1}
+{"char": "兂", "structure": "wrapping", "radicals": ["⿻", "乚"], "strokes": "ノ一一一", "stroke_count": 4, "tier": 2}
+{"char": "兓", "structure": "left-right", "radicals": ["旡", "旡"], "strokes": "ノフノノフ一フ丶丶丶ノフ", "stroke_count": 12, "tier": 2}
+{"char": "入", "structure": "single", "radicals": ["入"], "strokes": "丶フノ一丨", "stroke_count": 5, "tier": 2}
+{"char": "兩", "structure": "inlay", "radicals": ["丅", "⿵"], "strokes": "ノノノ一ノフ", "stroke_count": 6, "tier": 1}
+{"char": "八", "structure": "left-right", "radicals": ["丿", "㇏"], "strokes": "ノ丨", "stroke_count": 2, "tier": 2}
+{"char": "公", "structure": "top-bottom", "radicals": ["八", "厶"], "strokes": "ノノ丶フ丨ノ一丶丨一ノ", "stroke_count": 11, "tier": 2}
+{"char": "冂", "structure": "single", "radicals": ["冂"], "strokes": "一ノ丶ノノ丶一一フ丶", "stroke_count": 10, "tier": 4}
+{"char": "冄", "structure": "inlay", "radicals": ["冂", "𠄠"], "strokes": "ノ一丶一丶丶一", "stroke_count": 7, "tier": 3}
+{"char": "冉", "structure": "inlay", "radicals": ["冂", "土"], "strokes": "丨丨フ丶一一一", "stroke_count": 7, "tier": 2}
+{"char": "冓", "structure": "top-bottom", "radicals": ["𠀎", "冉"], "strokes": "一丶一一丶", "stroke_count": 5, "tier": 3}
+{"char": "冖", "structure": "single", "radicals": ["冖"], "strokes": "丶フ丨丶一ノ丨ノフ", "stroke_count": 9, "tier": 2}
+{"char": "几", "structure": "left-right", "radicals": ["丿", "㇈"], "strokes": "丨ノ一一一フ丶丨", "stroke_count": 8, "tier": 1}
+{"char": "凵", "structure": "single", "radicals": ["凵"], "strokes": "丶ノ丨一丨フ丨一丨", "stroke_count": 9, "tier": 4}
+{"char": "出", "structure": "top-bottom", "radicals": ["屮", "凵"], "strokes": "ノフ丨一フ丶丨フ", "stroke_count": 8, "tier": 4}
+{"char": "匕", "structure": "wrapping", "radicals": ["乚", "㇒"], "strokes": "丶フ丶ノ丶丶丨フフ丨一ノ", "stroke_count": 12, "tier": 3}
+{"char": "匚", "structure": "single", "radicals": ["匚"], "strokes": "一フ丨ノフ丨丶", "stroke_count": 7, "tier": 3}
+{"char": "十", "structure": "inlay", "radicals": ["一", "丨"], "strokes": "一一フ一一丨丨一ノ", "stroke_count": 9, "tier": 1}
+{"char": "卄", "structure": "inlay", "radicals": ["一", "⿰"], "strokes": "ノ丨丨丶ノフ丶フフ", "stroke_count": 9, "tier": 1}
+{"char": "卜", "structure": "single", "radicals": ["卜"], "strokes": "一フフ一丶丨ノフフ丶丶", "stroke_count": 11, "tier": 4}
+{"char": "厶", "structure": "left-right", "radicals": ["𠃋", "丶"], "strokes": "フ丨一一丨ノフフノノ一", "stroke_count": 11, "tier": 4}
+{"char": "去", "structure": "top-bottom", "radicals": ["土", "厶"], "strokes": "ノ丶丶丶一丨", "stroke_count": 6, "tier": 2}
+{"char": "口", "structure": "single", "radicals": ["口"], "strokes": "ノノ一一丶", "stroke_count": 5, "tier": 4}
+{"char": "吉", "structure": "top-bottom", "radicals": ["士", "口"], "strokes": "丶フ一丨", "stroke_count": 4, "tier": 3}
+{"char": "同", "structure": "wrapping", "radicals": ["冂", "𠮛"], "strokes": "一フ丶丶丶一一丶", "stroke_count": 8, "tier": 2}
+{"char": "吾", "structure": "top-bottom", "radicals": ["五", "口"], "strokes": "一フ", "stroke_count": 2, "tier": 2}
+{"char": "囗", "structure": "single", "radicals": ["囗"], "strokes": "ノ一フノ丨丶丶一一フ丶フ", "stroke_count": 12, "tier": 3}
+{"char": "園", "structure": "wrapping", "radicals": ["囗", "袁"], "strokes": "一フノ丨丶ノ一フ丨一丶丶", "stroke_count": 12, "tier": 3}
+{"char": "土", "structure": "top-bottom", "radicals": ["十", "一"], "strokes": "丶ノ一一一", "stroke_count": 5, "tier": 4}
+{"char": "士", "structure": "top-bottom", "radicals": ["十", "一"], "strokes": "一フフフ丨丨", "stroke_count": 6, "tier": 1}
+{"char": "壬", "structure": "top-bottom", "radicals": ["㇒", "士"], "strokes": "フフ丶フノ一丨丶フ丶一一", "stroke_count": 12, "tier": 4}
+{"char": "夕", "structure": "wrapping", "radicals": ["𠂊", "丶"], "strokes": "一丶丨", "stroke_count": 3, "tier": 1}
+{"char": "夗", "structure": "left-right", "radicals": ["夕", "㔾"], "strokes": "丶丶一丶ノノ一ノ一", "stroke_count": 9, "tier": 1}
+{"char": "大", "structure": "inlay", "radicals": ["一", "人"], "strokes": "一ノノ丨一丨ノ", "stroke_count": 7, "tier": 1}
+{"char": "天", "structure": "top-bottom", "radicals": ["一", "大"], "strokes": "丨丨一丨一一ノノ一フ丨", "stroke_count": 11, "tier": 2}
+{"char": "女", "structure": "single", "radicals": ["女"], "strokes": "丶一丶ノ", "stroke_count": 4, "tier": 3}
+{"char": "好", "structure": "left-right", "radicals": ["女", "子"], "strokes": "一丨ノノ", "stroke_count": 4, "tier": 4}
+{"char": "子", "structure": "inlay", "radicals": ["了", "一"], "strokes": "ノフノ丨フ一", "stroke_count": 6, "tier": 1}
+{"char": "字", "structure": "top-bottom", "radicals": ["宀", "子"], "strokes": "フノ丨丶丨丨丨ノフ丨", "stroke_count": 10, "tier": 2}
+{"char": "學", "structure": "top-bottom", "radicals": ["𦥯", "子"], "strokes": "ノノ丶一", "stroke_count": 4, "tier": 2}
+{"char": "宀", "structure": "top-bottom", "radicals": ["丶", "冖"], "strokes": "一丶一一丨丶ノフ丶丨フ", "stroke_count": 11, "tier": 4}
+{"char": "宛", "structure": "top-bottom", "radicals": ["宀", "夗"], "strokes": "ノ一丨丶ノフ", "stroke_count": 6, "tier": 1}
+{"char": "家", "structure": "top-bottom", "radicals": ["宀", "豕"], "strokes": "丶一丶ノ丶丨ノノ", "stroke_count": 8, "tier": 4}
+{"char": "小", "structure": "left-mid-right", "radicals": ["㇒", "亅", "丶"], "strokes": "丨一ノ", "stroke_count": 3, "tier": 1}
+{"char": "尢", "structure": "wrapping", "radicals": ["𠂇", "乚"], "strokes": "フ丨丶丶丨丶丶丨丨丶", "stroke_count": 10, "tier": 3}
+{"char": "屈", "structure": "wrapping", "radicals": ["尸", "出"], "strokes": "丨ノ丶一丶丨ノ一丶フ", "stroke_count": 10, "tier": 4}
+{"char": "屮", "structure": "inlay", "radicals": ["凵", "丨"], "strokes": "丨ノ", "stroke_count": 2, "tier": 1}
+{"char": "山", "structure": "wrapping", "radicals": ["凵", "丨"], "strokes": "ノフフ丨丶丶一丶丨フ丶ノ", "stroke_count": 12, "tier": 1}
+{"char": "干", "structure": "top-bottom", "radicals": ["一", "十"], "strokes": "ノ一一", "stroke_count": 3, "tier": 3}
+{"char": "幺", "structure": "single", "radicals": ["幺"], "strokes": "フフ丶丶一ノノノ", "stroke_count": 8, "tier": 2}
+{"char": "廾", "structure": "inlay", "radicals": ["一", "⿰"], "strokes": "一一一ノノフノ一フ丨丨", "stroke_count": 11, "tier": 1}
+{"char": "廿", "structure": "top-bottom", "radicals": ["卄", "一"], "strokes": "ノノフ丨フフ丨フ", "stroke_count": 8, "tier": 1}
+{"char": "开", "structure": "top-bottom", "radicals": ["一", "廾"], "strokes": "フ丶ノノ丶ノフ丨", "stroke_count": 8, "tier": 2}
+{"char": "弋", "structure": "wrapping", "radicals": ["𫠠", "丶"], "strokes": "一丶丶", "stroke_count": 3, "tier": 4}
+{"char": "彳", "structure": "top-bottom", "radicals": ["𰀪", "丨"], "strokes": "フノノ丶", "stroke_count": 4, "tier": 4}
+{"char": "很", "structure": "left-right", "radicals": ["彳", "艮"], "strokes": "丶丶フノ丶", "stroke_count": 5, "tier": 1}
+{"char": "徵", "structure": "left-right", "radicals": ["彳", "𢽠"], "strokes": "ノ丨丶一フ丨一ノ丶", "stroke_count": 9, "tier": 4}
+{"char": "戈", "structure": "wrapping", "radicals": ["𭠍", "丶"], "strokes": "フ一", "stroke_count": 2, "tier": 1}
+{"char": "扌", "structure": "inlay", "radicals": ["𬺰", "㇀"], "strokes": "丶一ノ一一フ一ノノ丨丨フ", "stroke_count": 12, "tier": 3}
+{"char": "才", "structure": "wrapping", "radicals": ["𬺰", "㇒"], "strokes": "一丶丶ノ丶", "stroke_count": 5, "tier": 2}
+{"char": "攵", "structure": "single", "radicals": ["攵"], "strokes": "丶丶丨丶丨フノ", "stroke_count": 7, "tier": 2}
+{"char": "无", "structure": "top-bottom", "radicals": ["一", "尢"], "strokes": "丨丶ノ丶丶", "stroke_count": 5, "tier": 4}
+{"char": "旡", "structure": "inlay", "radicals": ["无", "丨"], "strokes": "丨丨丶丨フ一丶一", "stroke_count": 8, "tier": 2}
+{"char": "日", "structure": "wrapping", "radicals": ["囗", "一"], "strokes": "一丨ノ一丨丨フノフ一フノ", "stroke_count": 12, "tier": 3}
+{"char": "明", "structure": "left-right", "radicals": ["日", "月"], "strokes": "丶一フフ丶フ丶丶", "stroke_count": 8, "tier": 3}
+{"char": "曰", "structure": "single", "radicals": ["曰"], "strokes": "丨ノノ一一一丨ノ一", "stroke_count": 9, "tier": 3}
+{"char": "朁", "structure": "top-bottom", "radicals": ["兓", "日"], "strokes": "一丨一丶丨フ丶フ丨丶丨ノ", "stroke_count": 12, "tier": 1}
+{"char": "會", "structure": "top-bottom", "radicals": ["⿵", "𭥴"], "strokes": "一ノノフ丶ノノ一フ一丨", "stroke_count": 11, "tier": 3}
+{"char": "月", "structure": "wrapping", "radicals": ["⺆", "二"], "strokes": "丨フノ", "stroke_count": 3, "tier": 2}
+{"char": "有", "structure": "wrapping", "radicals": ["𠂇", "⺝"], "strokes": "ノノノフ丶", "stroke_count": 5, "tier": 3}
+{"char": "木", "structure": "inlay", "radicals": ["十", "𠆢"], "strokes": "ノ丨一ノフ一一丶丶", "stroke_count": 9, "tier": 4}
+{"char": "杲", "structure": "top-bottom", "radicals": ["日", "木"], "strokes": "丶丶", "stroke_count": 2, "tier": 4}
+{"char": "杳", "structure": "top-bottom", "radicals": ["木", "日"], "strokes": "一一一丨一丨丶丨丶", "stroke_count": 9, "tier": 1}
+{"char": "構", "structure": "left-right", "radicals": ["木", "冓"], "strokes": "フ丶一丨丨丶丨丨", "stroke_count": 8, "tier": 3}
+{"char": "气", "structure": "top-mid-bottom", "radicals": ["𠂉", "一", "⺄"], "strokes": "ノ丶一フノフフ", "stroke_count": 7, "tier": 2}
+{"char": "氣", "structure": "wrapping", "radicals": ["气", "米"], "strokes": "丶フフ丶フノ", "stroke_count": 6, "tier": 3}
+{"char": "氵", "structure": "single", "radicals": ["氵"], "strokes": "一一フ一丨", "stroke_count": 5, "tier": 4}
+{"char": "湨", "structure": "left-right", "radicals": ["氵", "狊"], "strokes": "丨ノ一フフ", "stroke_count": 5, "tier": 4}
+{"char": "漢", "structure": "left-right", "radicals": ["氵", "𦰩"], "strokes": "一一丶ノ一フノ丨", "stroke_count": 8, "tier": 3}
+{"char": "瀓", "structure": "left-right", "radicals": ["氵", "徵"], "strokes": "丨一フノノ", "stroke_count": 5, "tier": 4}
+{"char": "灬", "structure": "single", "radicals": ["灬"], "strokes": "ノ丶ノフ丨", "stroke_count": 5, "tier": 2}
+{"char": "爻", "structure": "top-bottom", "radicals": ["㐅", "乂"], "strokes": "フフ", "stroke_count": 2, "tier": 3}
+{"char": "牛", "structure": "left-right", "radicals": ["㇒", "𰀁"], "strokes": "フ一丨丶丨丨フ", "stroke_count": 7, "tier": 1}
+{"char": "犬", "structure": "wrapping", "radicals": ["大", "丶"], "strokes": "丨丶フ丨", "stroke_count": 4, "tier": 2}
+{"char": "狊", "structure": "top-bottom", "radicals": ["目", "犬"], "strokes": "丨丶ノフ", "stroke_count": 4, "tier": 2}
+{"char": "王", "structure": "top-bottom", "radicals": ["一", "土"], "strokes": "丶一フ一フフノ丶丶ノ一丨", "stroke_count": 12, "tier": 2}
+{"char": "目", "structure": "wrapping", "radicals": ["囗", "𠄠"], "strokes": "丶丶フノ一ノ丨フ丶丨ノノ", "stroke_count": 12, "tier": 4}
+{"char": "石", "structure": "wrapping", "radicals": ["丆", "口"], "strokes": "丨一", "stroke_count": 2, "tier": 3}
+{"char": "研", "structure": "left-right", "radicals": ["石", "开"], "strokes": "ノ丶丨ノノ", "stroke_count": 5, "tier": 2}
+{"char": "穴", "structure": "top-bottom", "radicals": ["宀", "八"], "strokes": "一ノフフ一丨", "stroke_count": 6, "tier": 3}
+{"char": "究", "structure": "top-bottom", "radicals": ["穴", "九"], "strokes": "丶一", "stroke_count": 2, "tier": 1}
+{"char": "立", "structure": "top-bottom", "radicals": ["亠", "䒑"], "strokes": "一一丨ノ一", "stroke_count": 5, "tier": 1}
+{"char": "米", "structure": "inlay", "radicals": ["丷", "木"], "strokes": "丶丨丨丶丶丨ノ", "stroke_count": 7, "tier": 3}
+{"char": "糸", "structure": "top-bottom", "radicals": ["幺", "小"], "strokes": "ノ丶丶一", "stroke_count": 4, "tier": 4}
+{"char": "糹", "structure": "top-bottom", "radicals": ["幺", "⿲"], "strokes": "フフ丶一フ一", "stroke_count": 6, "tier": 4}
+{"char": "結", "structure": "left-right", "radicals": ["糹", "吉"], "strokes": "丨一フ丨フフ丨一", "stroke_count": 8, "tier": 3}
+{"char": "繭", "structure": "top-bottom", "radicals": ["艹", "⿵"], "strokes": "丨丨一丨フ", "stroke_count": 5, "tier": 2}
+{"char": "舉", "structure": "top-bottom", "radicals": ["與", "𰀁"], "strokes": "丶フ一", "stroke_count": 3, "tier": 4}
+{"char": "艹", "structure": "left-right", "radicals": ["十", "十"], "strokes": "フフ一ノ", "stroke_count": 4, "tier": 3}
+{"char": "虍", "structure": "wrapping", "radicals": ["⿸", "七"], "strokes": "一一丶一ノノ丨丶", "stroke_count": 8, "tier": 2}
+{"char": "虎", "structure": "wrapping", "radicals": ["虍", "几"], "strokes": "ノ丨丶ノノ丶丶一ノフ", "stroke_count": 10, "tier": 3}
+{"char": "虫", "structure": "top-bottom", "radicals": ["中", "⿰"], "strokes": "丶一フフフノ一丶丶一", "stroke_count": 10, "tier": 4}
+{"char": "蠶", "structure": "top-bottom", "radicals": ["朁", "䖵"], "strokes": "丶一一ノ一ノフ", "stroke_count": 7, "tier": 3}
+{"char": "行", "structure": "left-right", "radicals": ["彳", "亍"], "strokes": "丨フフノ丶ノ丨一フノ丨フ", "stroke_count": 12, "tier": 3}
+{"char": "袁", "structure": "top-bottom", "radicals": ["𠮷", "𧘇"], "strokes": "丨ノ一フ", "stroke_count": 4, "tier": 1}
+{"char": "言", "structure": "top-mid-bottom", "radicals": ["亠", "二", "口"], "strokes": "丨ノノノノノ丶丶フ丶丨", "stroke_count": 11, "tier": 1}
+{"char": "訁", "structure": "single", "radicals": ["言"], "strokes": "フ一丶丨", "stroke_count": 4, "tier": 3}
+{"char": "語", "structure": "left-right", "radicals": ["訁", "吾"], "strokes": "丶ノ", "stroke_count": 2, "tier": 2}
+{"char": "論", "structure": "left-right", "radicals": ["訁", "侖"], "strokes": "フ丶ノ", "stroke_count": 3, "tier": 2}
+{"char": "豕", "structure": "top-bottom", "radicals": ["一", "𧰨"], "strokes": "丨一丨フ一フフフ丶丶", "stroke_count": 10, "tier": 3}
+{"char": "辛", "structure": "top-bottom", "radicals": ["立", "十"], "strokes": "ノ一丶ノノフ", "stroke_count": 6, "tier": 3}
+{"char": "辯", "structure": "left-mid-right", "radicals": ["辛", "言", "辛"], "strokes": "丨丶丨一フ丨フ", "stroke_count": 7, "tier": 4}
+{"char": "門", "structure": "left-right", "radicals": ["𠁣", "𠃛"], "strokes": "丶一フ丶フ丨一", "stroke_count": 7, "tier": 3}
+{"char": "黦", "structure": "left-right", "radicals": ["黑", "宛"], "strokes": "丨丨ノ丶一丨フ丨ノ丨", "stroke_count": 10, "tier": 4}
+{"char": "鼠", "structure": "top-bottom", "radicals": ["臼", "⿲"], "strokes": "一フ丶丨丶フ一丨", "stroke_count": 8, "tier": 2}
+{"char": "龷", "structure": "top-bottom", "radicals": ["卄", "一"], "strokes": "一丶丶ノノ丶ノフノ", "stroke_count": 9, "tier": 1}
+{"char": "𠀎", "structure": "top-bottom", "radicals": ["⿻", "一"], "strokes": "一丶一ノ丨丶", "stroke_count": 6, "tier": 4}
+{"char": "𠁣", "structure": "left-right", "radicals": ["丨", "𫜹"], "strokes": "丶一フ丶ノフ丨フ", "stroke_count": 8, "tier": 3}
+{"char": "𠂇", "structure": "inlay", "radicals": ["一", "丿"], "strokes": "一丶丶フ丨一一", "stroke_count": 7, "tier": 3}
+{"char": "𠂉", "structure": "left-right", "radicals": ["㇒", "一"], "strokes": "一一丨一フ丶一", "stroke_count": 7, "tier": 3}
+{"char": "𠂊", "structure": "left-right", "radicals": ["丿", "㇇"], "strokes": "ノ丶", "stroke_count": 2, "tier": 2}
+{"char": "𠃋", "structure": "single", "radicals": ["𠃋"], "strokes": "ノ丶丨フ丨丶ノフ一丨丨丨", "stroke_count": 12, "tier": 4}
+{"char": "𠃛", "structure": "left-right", "radicals": ["𰀄", "亅"], "strokes": "一フ一フ丶丨ノフ一一フ丨", "stroke_count": 12, "tier": 3}
+{"char": "𠄌", "structure": "single", "radicals": ["𠄌"], "strokes": "ノノノノフ", "stroke_count": 5, "tier": 4}
+{"char": "𠄠", "structure": "top-bottom", "radicals": ["一", "一"], "strokes": "丶フ丨一", "stroke_count": 4, "tier": 2}
+{"char": "𠆢", "structure": "single", "radicals": ["𠆢"], "strokes": "フ一ノ一丨丶フ丨丶フ丨ノ", "stroke_count": 12, "tier": 2}
+{"char": "𠓜", "structure": "left-right", "radicals": ["入", "入"], "strokes": "フ一フ一フノ一一一", "stroke_count": 9, "tier": 4}
+{"char": "𠕁", "structure": "wrapping", "radicals": ["冂", "卄"], "strokes": "ノフ丶ノ丶フノ一丨ノ一", "stroke_count": 11, "tier": 2}
+{"char": "𠮛", "structure": "top-bottom", "radicals": ["一", "口"], "strokes": "一ノフ丨", "stroke_count": 4, "tier": 1}
+{"char": "𠮡", "structure": "top-bottom", "radicals": ["口", "二"], "strokes": "一ノ丶一フ丨ノ一", "stroke_count": 8, "tier": 4}
+{"char": "𠮷", "structure": "top-bottom", "radicals": ["土", "口"], "strokes": "丶ノ", "stroke_count": 2, "tier": 3}
+{"char": "𡭔", "structure": "left-mid-right", "radicals": ["㇒", "丨", "丶"], "strokes": "ノフ丶丶丨一丶ノ丨丶一ノ", "stroke_count": 12, "tier": 1}
+{"char": "𢆉", "structure": "top-bottom", "radicals": ["丷", "干"], "strokes": "一ノ一", "stroke_count": 3, "tier": 2}
+{"char": "𢽠", "structure": "left-right", "radicals": ["𱖔", "攵"], "strokes": "フ一ノ丶フ丶丶一", "stroke_count": 8, "tier": 1}
+{"char": "𦚏", "structure": "top-bottom", "radicals": ["立", "⺝"], "strokes": "丶ノ一フ一一ノノ一丶", "stroke_count": 10, "tier": 1}
+{"char": "𦥯", "structure": "top-bottom", "radicals": ["⿴", "冖"], "strokes": "フノ一一", "stroke_count": 4, "tier": 4}
+{"char": "𦰩", "structure": "top-bottom", "radicals": ["艹", "⿻"], "strokes": "丨フ丨丨丨丨丨", "stroke_count": 7, "tier": 3}
+{"char": "𧘇", "structure": "single", "radicals": ["𧘇"], "strokes": "丶丶", "stroke_count": 2, "tier": 1}
+{"char": "𫠠", "structure": "inlay", "radicals": ["一", "㇂"], "strokes": "丨ノノ丨丨", "stroke_count": 5, "tier": 3}
+{"char": "𫩏", "structure": "wrapping", "radicals": ["囗", "丨"], "strokes": "丨丶丶ノフ", "stroke_count": 5, "tier": 2}
+{"char": "𬺰", "structure": "inlay", "radicals": ["一", "亅"], "strokes": "フ一丨フ一丶丨丨", "stroke_count": 8, "tier": 1}
+{"char": "𭠍", "structure": "inlay", "radicals": ["𫠠", "㇒"], "strokes": "ノフ", "stroke_count": 2, "tier": 1}
+{"char": "𭥴", "structure": "top-bottom", "radicals": ["⿻", "日"], "strokes": "一一", "stroke_count": 2, "tier": 2}
+{"char": "𰀁", "structure": "inlay", "radicals": ["二", "丨"], "strokes": "丶一丶丶", "stroke_count": 4, "tier": 3}
+{"char": "𰀄", "structure": "wrapping", "radicals": ["匚", "一"], "strokes": "丨ノフ丨フ", "stroke_count": 5, "tier": 4}
+{"char": "𰀆", "structure": "top-bottom", "radicals": ["一", "䒑"], "strokes": "丨丶フ", "stroke_count": 3, "tier": 3}
+{"char": "𰀪", "structure": "top-bottom", "radicals": ["㇒", "㇒"], "strokes": "丶丶丨", "stroke_count": 3, "tier": 4}
+{"char": "𱒃", "structure": "top-bottom", "radicals": ["口", "小"], "strokes": "丨丶丨丶丶フ一ノ", "stroke_count": 8, "tier": 3}
+{"char": "𱖔", "structure": "top-mid-bottom", "radicals": ["山", "一", "王"], "strokes": "ノフ一フフ丶丨ノ一フ", "stroke_count": 10, "tier": 3}

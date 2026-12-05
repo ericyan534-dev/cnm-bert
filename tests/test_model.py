@@ -1,258 +1,186 @@
-"""Tests for CNM-BERT model."""
+"""Eqs. 5-6, Identity+Zero initialisation, structure for [UNK] characters, HF integration."""
+
+from __future__ import annotations
+
+from pathlib import Path
+from typing import Any
 
 import pytest
 import torch
-
-from cnm.data.tree import IDSTree, BatchedTrees
-from cnm.model.configuration_cnm import CNMConfig
-from cnm.model.modeling_cnm import (
-    CNMBertModel,
-    CNMBertForPreTraining,
-    CNMBertForSequenceClassification,
+from transformers import (
+    AutoModel,
+    AutoModelForMaskedLM,
+    AutoModelForMultipleChoice,
+    AutoModelForQuestionAnswering,
+    AutoModelForSequenceClassification,
+    AutoModelForTokenClassification,
+    AutoTokenizer,
 )
 
+from cnm_bert import CNMBertForMaskedLM, CNMBertTokenizer
+from cnm_bert.build import from_bert
+from cnm_bert.modeling_cnm_bert import NULL_ID, UNK_ID
 
-class TestCNMConfig:
-    """Tests for CNMConfig."""
+from .conftest import OOV, SENTENCES
 
-    def test_default_config(self):
-        """Test default configuration."""
-        config = CNMConfig()
-        assert config.hidden_size == 768
-        assert config.struct_dim == 256
-        assert config.max_tree_depth == 6
-
-    def test_base_chinese_config(self):
-        """Test base Chinese configuration."""
-        config = CNMConfig.base_chinese()
-        assert config.hidden_size == 768
-        assert config.num_hidden_layers == 12
-        assert config.num_attention_heads == 12
-
-    def test_large_chinese_config(self):
-        """Test large Chinese configuration."""
-        config = CNMConfig.large_chinese()
-        assert config.hidden_size == 1024
-        assert config.num_hidden_layers == 24
-        assert config.num_attention_heads == 16
+Pair = tuple[CNMBertForMaskedLM, CNMBertTokenizer]
 
 
-class TestCNMBertModel:
-    """Tests for CNMBertModel."""
-
-    @pytest.fixture
-    def small_config(self):
-        """Create a small config for testing."""
-        return CNMConfig(
-            vocab_size=1000,
-            hidden_size=64,
-            num_hidden_layers=2,
-            num_attention_heads=2,
-            intermediate_size=128,
-            struct_dim=32,
-            tree_hidden_dim=64,
-            component_vocab_size=100,
-            operator_vocab_size=16,
-        )
-
-    @pytest.fixture
-    def model(self, small_config):
-        """Create a test model."""
-        return CNMBertModel(small_config)
-
-    def test_model_init(self, model, small_config):
-        """Test model initialization."""
-        assert model.config.hidden_size == 64
-        assert model.config.struct_dim == 32
-
-    def test_forward_without_struct(self, model):
-        """Test forward pass without structural embeddings."""
-        batch_size, seq_length = 2, 16
-        input_ids = torch.randint(0, 1000, (batch_size, seq_length))
-        attention_mask = torch.ones(batch_size, seq_length)
-
-        outputs = model(
-            input_ids=input_ids,
-            attention_mask=attention_mask,
-        )
-
-        assert outputs.last_hidden_state.shape == (batch_size, seq_length, 64)
-        assert outputs.pooler_output.shape == (batch_size, 64)
-
-    def test_forward_with_struct(self, model, small_config):
-        """Test forward pass with structural embeddings."""
-        batch_size, seq_length = 2, 8
-
-        # Create input
-        input_ids = torch.randint(0, 1000, (batch_size, seq_length))
-        attention_mask = torch.ones(batch_size, seq_length)
-
-        # Create some trees
-        comp_vocab = {str(i): i for i in range(100)}
-        op_vocab = {"⿰": 2, "⿱": 3}
-
-        trees = []
-        for _ in range(4):  # 4 unique characters
-            t = IDSTree.internal(
-                "x", "⿰",
-                (IDSTree.leaf("a"), IDSTree.leaf("b"))
-            )
-            trees.append(t.to_indexed(comp_vocab, op_vocab, 1, 1))
-
-        unique_trees = BatchedTrees.from_trees(trees)
-
-        # Mapping: positions 0-3 map to unique chars, rest are -1
-        unique_to_position = torch.full((batch_size, seq_length), -1, dtype=torch.long)
-        unique_to_position[0, 0] = 0
-        unique_to_position[0, 1] = 1
-        unique_to_position[1, 0] = 2
-        unique_to_position[1, 1] = 3
-
-        outputs = model(
-            input_ids=input_ids,
-            attention_mask=attention_mask,
-            unique_trees=unique_trees,
-            unique_to_position=unique_to_position,
-        )
-
-        assert outputs.last_hidden_state.shape == (batch_size, seq_length, 64)
-
-    def test_gradients_flow(self, model):
-        """Test that gradients flow through the model."""
-        input_ids = torch.randint(0, 1000, (1, 8))
-        attention_mask = torch.ones(1, 8)
-
-        outputs = model(input_ids=input_ids, attention_mask=attention_mask)
-        loss = outputs.last_hidden_state.sum()
-        loss.backward()
-
-        # Check that gradients exist in embeddings
-        assert model.embeddings.word_embeddings.weight.grad is not None
+def test_identity_zero_fusion_survives_construction_and_loading(cnm: Pair) -> None:
+    model, _ = cnm
+    d = model.config.hidden_size
+    for m in (model, CNMBertForMaskedLM(model.config)):
+        w = m.bert.fusion.weight
+        assert torch.equal(w[:, :d], torch.eye(d)) and not w[:, d:].any()
+        assert not m.bert.fusion.bias.any()
 
 
-class TestCNMBertForPreTraining:
-    """Tests for CNMBertForPreTraining."""
-
-    @pytest.fixture
-    def small_config(self):
-        """Create a small config for testing."""
-        return CNMConfig(
-            vocab_size=1000,
-            hidden_size=64,
-            num_hidden_layers=2,
-            num_attention_heads=2,
-            intermediate_size=128,
-            struct_dim=32,
-            tree_hidden_dim=64,
-            component_vocab_size=100,
-            operator_vocab_size=16,
-            aux_loss_weight=0.1,
-        )
-
-    @pytest.fixture
-    def model(self, small_config):
-        """Create a test model."""
-        return CNMBertForPreTraining(small_config)
-
-    def test_forward_with_labels(self, model, small_config):
-        """Test forward pass with MLM labels."""
-        batch_size, seq_length = 2, 16
-        input_ids = torch.randint(0, 1000, (batch_size, seq_length))
-        attention_mask = torch.ones(batch_size, seq_length)
-
-        # MLM labels: -100 for non-masked, token_id for masked
-        labels = torch.full((batch_size, seq_length), -100, dtype=torch.long)
-        labels[0, 0] = 50  # Mask first token
-        labels[1, 5] = 100  # Mask token at position 5
-
-        outputs = model(
-            input_ids=input_ids,
-            attention_mask=attention_mask,
-            labels=labels,
-        )
-
-        assert outputs.loss is not None
-        assert outputs.mlm_loss is not None
-        assert outputs.prediction_logits.shape == (batch_size, seq_length, 1000)
-
-    def test_forward_with_aux_labels(self, model, small_config):
-        """Test forward pass with auxiliary component labels."""
-        batch_size, seq_length = 2, 16
-        input_ids = torch.randint(0, 1000, (batch_size, seq_length))
-        attention_mask = torch.ones(batch_size, seq_length)
-
-        # MLM labels
-        labels = torch.full((batch_size, seq_length), -100, dtype=torch.long)
-        labels[0, 0] = 50
-
-        # Component labels (multi-hot)
-        component_labels = torch.zeros(batch_size, seq_length, 100)
-        component_labels[0, 0, 10] = 1.0
-        component_labels[0, 0, 20] = 1.0
-
-        outputs = model(
-            input_ids=input_ids,
-            attention_mask=attention_mask,
-            labels=labels,
-            component_labels=component_labels,
-        )
-
-        assert outputs.loss is not None
-        assert outputs.mlm_loss is not None
-        assert outputs.aux_loss is not None
-        assert outputs.component_logits.shape == (batch_size, seq_length, 100)
+def test_structure_has_no_effect_at_initialisation(cnm: Pair) -> None:
+    model, tokenizer = cnm
+    model.eval()
+    enc = tokenizer(SENTENCES, padding=True, return_tensors="pt")
+    with torch.no_grad():
+        a = model(**enc).logits
+        b = model(**{**enc, "struct_ids": torch.full_like(enc["struct_ids"], UNK_ID)}).logits
+    torch.testing.assert_close(a, b)
 
 
-class TestCNMBertForSequenceClassification:
-    """Tests for CNMBertForSequenceClassification."""
+def test_embedding_interface_follows_eqs_5_and_6(cnm: Pair) -> None:
+    model, tokenizer = cnm
+    model.eval()
+    torch.nn.init.normal_(model.bert.fusion.weight, std=0.1)
+    enc = tokenizer(SENTENCES[:1], return_tensors="pt")
+    emb = model.bert.embeddings
+    e_tok = emb.word_embeddings(enc["input_ids"])
+    s_x = model.bert.structure(enc["struct_ids"])
+    f = model.bert.fusion
+    z = f.norm(torch.cat([e_tok, s_x], -1) @ f.weight.T + f.bias)  # Eq. 5
+    p = emb.position_embeddings(torch.arange(e_tok.size(1)))
+    g = emb.token_type_embeddings(enc["token_type_ids"])
+    expected = emb.LayerNorm(z + p + g)  # Eq. 6, then BERT's LayerNorm
+    captured: dict[str, torch.Tensor] = {}
+    hook = emb.register_forward_hook(lambda _m, _i, out: captured.setdefault("e", out))
+    with torch.no_grad():
+        model(**enc)
+    hook.remove()
+    torch.testing.assert_close(captured["e"], expected)
 
-    @pytest.fixture
-    def small_config(self):
-        """Create a small config for testing."""
-        config = CNMConfig(
-            vocab_size=1000,
-            hidden_size=64,
-            num_hidden_layers=2,
-            num_attention_heads=2,
-            intermediate_size=128,
-            struct_dim=32,
-            tree_hidden_dim=64,
-            component_vocab_size=100,
-            operator_vocab_size=16,
-        )
-        config.num_labels = 3
-        return config
 
-    @pytest.fixture
-    def model(self, small_config):
-        """Create a test model."""
-        return CNMBertForSequenceClassification(small_config)
+def test_struct_ids_come_from_the_raw_string(cnm: Pair) -> None:
+    _, tokenizer = cnm
+    enc = tokenizer(f"明{OOV[0]}a。在", return_tensors="pt")
+    tokens = tokenizer.convert_ids_to_tokens(enc["input_ids"][0])
+    assert tokens == ["[CLS]", "明", "[UNK]", "a", "。", "在", "[SEP]"]
+    ids = enc["struct_ids"][0].tolist()
+    assert ids[2] == tokenizer.struct_id(OOV[0]) >= 2  # the [UNK] position keeps its own tree
+    assert ids[1] == tokenizer.struct_id("明") >= 2
+    assert [ids[0], ids[3], ids[4], ids[6]] == [NULL_ID] * 4  # [CLS], Latin, punctuation, [SEP]
+    assert ids[5] == UNK_ID  # Han without a canonical tree
 
-    def test_forward(self, model):
-        """Test forward pass."""
-        batch_size, seq_length = 2, 16
-        input_ids = torch.randint(0, 1000, (batch_size, seq_length))
-        attention_mask = torch.ones(batch_size, seq_length)
 
-        outputs = model(
-            input_ids=input_ids,
-            attention_mask=attention_mask,
-        )
+def test_different_oov_characters_get_different_inputs(cnm: Pair) -> None:
+    model, tokenizer = cnm
+    torch.nn.init.normal_(model.bert.fusion.weight, std=0.1)
+    model.eval()
+    enc = tokenizer(list(OOV), padding=True, return_tensors="pt")
+    assert (enc["input_ids"][:, 1] == tokenizer.unk_token_id).all()
+    with torch.no_grad():
+        h = model.bert(**enc).last_hidden_state[:, 1]
+    assert not torch.allclose(h[0], h[1]) and not torch.allclose(h[1], h[2])
 
-        assert outputs.logits.shape == (batch_size, 3)
 
-    def test_forward_with_labels(self, model):
-        """Test forward pass with labels."""
-        batch_size, seq_length = 2, 16
-        input_ids = torch.randint(0, 1000, (batch_size, seq_length))
-        attention_mask = torch.ones(batch_size, seq_length)
-        labels = torch.randint(0, 3, (batch_size,))
+def test_pairs_padding_and_overflow_keep_struct_ids_aligned(cnm: Pair) -> None:
+    _, tokenizer = cnm
+    enc = tokenizer(["明天", "語言學家"], ["在北京", "研究"], padding=True)
+    for ids, struct in zip(enc["input_ids"], enc["struct_ids"], strict=True):
+        assert len(ids) == len(struct)
+    padded = tokenizer.pad([tokenizer("明天"), tokenizer("語言學家研究")], return_tensors="pt")
+    assert padded["struct_ids"].shape == padded["input_ids"].shape
+    assert padded["struct_ids"][0, -1] == NULL_ID
+    windows = tokenizer(
+        "研究",
+        "明天天氣很好" * 3,
+        truncation="only_second",
+        max_length=12,
+        stride=2,
+        return_overflowing_tokens=True,
+    )
+    assert len(windows["struct_ids"]) == len(windows["input_ids"]) > 1
 
-        outputs = model(
-            input_ids=input_ids,
-            attention_mask=attention_mask,
-            labels=labels,
-        )
 
-        assert outputs.loss is not None
-        assert outputs.logits.shape == (batch_size, 3)
+def test_missing_struct_ids_is_an_error(cnm: Pair) -> None:
+    model, tokenizer = cnm
+    enc = tokenizer(SENTENCES[:1], return_tensors="pt")
+    del enc["struct_ids"]
+    with pytest.raises(ValueError, match="struct_ids"):
+        model(**enc)
+
+
+def test_save_and_reload_through_the_auto_classes(cnm: Pair, tmp_path: Path) -> None:
+    model, tokenizer = cnm
+    torch.nn.init.normal_(model.bert.fusion.weight, std=0.1)
+    model.eval()
+    model.save_pretrained(tmp_path)
+    tokenizer.save_pretrained(tmp_path)
+    loaded_tok = AutoTokenizer.from_pretrained(tmp_path)
+    loaded = AutoModelForMaskedLM.from_pretrained(tmp_path).eval()
+    assert isinstance(loaded_tok, CNMBertTokenizer) and isinstance(loaded, CNMBertForMaskedLM)
+    enc = tokenizer(SENTENCES, padding=True, return_tensors="pt")
+    assert torch.equal(
+        loaded_tok(SENTENCES, padding=True, return_tensors="pt")["struct_ids"], enc["struct_ids"]
+    )
+    with torch.no_grad():
+        torch.testing.assert_close(loaded(**enc).logits, model(**enc).logits)
+    assert AutoModel.from_pretrained(tmp_path).__class__.__name__ == "CNMBertModel"
+
+
+@pytest.mark.parametrize(
+    "auto",
+    [
+        AutoModelForSequenceClassification,
+        AutoModelForTokenClassification,
+        AutoModelForQuestionAnswering,
+    ],
+)
+def test_task_heads_accept_tokenizer_output(cnm: Pair, tmp_path: Path, auto: Any) -> None:
+    model, tokenizer = cnm
+    model.save_pretrained(tmp_path)
+    tokenizer.save_pretrained(tmp_path)
+    head = auto.from_pretrained(tmp_path)
+    out = head(**tokenizer(SENTENCES, padding=True, return_tensors="pt"))
+    assert out[0].shape[0] == len(SENTENCES)
+
+
+def test_multiple_choice_head_reshapes_struct_ids(cnm: Pair, tmp_path: Path) -> None:
+    model, tokenizer = cnm
+    model.save_pretrained(tmp_path)
+    tokenizer.save_pretrained(tmp_path)
+    head = AutoModelForMultipleChoice.from_pretrained(tmp_path)
+    enc = tokenizer(
+        ["明天"] * 4, ["在北京", "研究", "漢字", "結構"], padding=True, return_tensors="pt"
+    )
+    batch = {k: v.unsqueeze(0) for k, v in enc.items()}
+    assert head(**batch, labels=torch.tensor([1])).logits.shape == (1, 4)
+
+
+def test_parameter_counts_follow_appendix_c(cnm: Pair) -> None:
+    model, _ = cnm
+    d_s, d = model.config.struct_dim, model.config.hidden_size
+    structure = model.bert.structure
+    assert sum(p.numel() for p in structure.compose["2"].parameters()) == 3 * d_s * d_s + d_s
+    assert sum(p.numel() for p in structure.compose["3"].parameters()) == 4 * d_s * d_s + d_s
+    assert structure.operator.weight.shape == (16, d_s)
+    assert structure.special.shape == (2, d_s)
+    assert model.bert.fusion.weight.shape == (d, d + d_s)
+
+
+def test_loss_only_ablation_leaves_the_encoder_input_untouched(tiny_bert: str, table: Path) -> None:
+    model, tokenizer = from_bert(
+        CNMBertForMaskedLM, tiny_bert, table, struct_dim=16, fuse_structure=False
+    )
+    enc = tokenizer(SENTENCES, padding=True, return_tensors="pt")
+    model.eval()
+    with torch.no_grad():
+        a = model(**enc).logits
+        b = model(**{k: v for k, v in enc.items() if k != "struct_ids"}).logits
+    torch.testing.assert_close(a, b)

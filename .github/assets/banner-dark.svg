@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="200" viewBox="0 0 1200 200" role="img" aria-labelledby="t">
+<title id="t">CNM-BERT: A Drop-In Structural Embedding for Chinese Characters via Ideographic Description Sequences</title>
+<style>.nm{opacity:0;animation:in .9s .05s cubic-bezier(.2,.7,.2,1) forwards}.sb{opacity:0;animation:in .9s .25s cubic-bezier(.2,.7,.2,1) forwards}
+.bar{transform-box:fill-box;transform-origin:top;transform:scaleY(0);animation:grow .8s .0s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}@keyframes grow{to{transform:scaleY(1)}}
+.m1{animation:x1 6s ease-in-out infinite}.m2{animation:x2 6s ease-in-out infinite}@keyframes x1{0%,40%{opacity:1}50%,90%{opacity:0}100%{opacity:1}}@keyframes x2{0%,40%{opacity:0}50%,90%{opacity:1}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.nm,.sb{opacity:1}.bar{transform:none}}</style>
+<rect width="1200" height="200" rx="20" fill="#17181A"/>
+<rect x=".5" y=".5" width="1199" height="199" rx="19.5" fill="none" stroke="#F1EFE8" stroke-opacity="0.16"/>
+<rect class="bar" x="40" y="44" width="6" height="112" rx="3" fill="#E0594B"/>
+<text class="nm" x="72" y="104" font-family="Georgia, 'Times New Roman', 'Songti SC', serif" font-weight="700" font-size="60" fill="#F1EFE8">CNM-BERT</text>
+<text class="sb" x="72" y="148" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19" fill="#A5A39A">A Drop-In Structural Embedding for Chinese Characters via Ideographic Description Sequences</text>
+<g transform="translate(950 40)"><rect width="120" height="120" rx="10" fill="none" stroke="#F1EFE8" stroke-opacity=".35" stroke-width="2"/>
+<g class="m1"><rect x="10" y="10" width="38" height="100" rx="5" fill="#E0594B"/><rect x="56" y="10" width="54" height="100" rx="5" fill="#E0594B" fill-opacity=".35"/></g>
+<g class="m2"><rect x="10" y="10" width="100" height="38" rx="5" fill="#E0594B"/><rect x="10" y="56" width="100" height="54" rx="5" fill="#E0594B" fill-opacity=".35"/></g></g>
+</svg>

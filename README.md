@@ -1,5 +1,20 @@
 # CNM-BERT
 
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/banner-dark.svg">
+  <img src=".github/assets/banner-light.svg" alt="CNM-BERT: A Drop-In Structural Embedding for Chinese Characters via Ideographic Description Sequences" width="1200" height="200">
+</picture>
+</p>
+
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-B22D22?style=flat-square&labelColor=17181A" alt="License" height="20"></a>
+  <a href="https://github.com/ericyan534-dev/cnm-bert/commits/main"><img src="https://img.shields.io/github/last-commit/ericyan534-dev/cnm-bert?style=flat-square&labelColor=17181A&color=B22D22" alt="Last commit" height="20"></a>
+  <img src="https://img.shields.io/github/languages/top/ericyan534-dev/cnm-bert?style=flat-square&labelColor=17181A&color=B22D22" alt="Top language" height="20">
+  <a href="https://github.com/ericyan534-dev/cnm-bert/stargazers"><img src="https://img.shields.io/github/stars/ericyan534-dev/cnm-bert?style=flat-square&labelColor=17181A&color=B22D22" alt="Stars" height="20"></a>
+  <a href="https://liqianyan.com/cnm-bert/"><img src="https://img.shields.io/badge/paper-liqianyan.com-B22D22?style=flat-square&labelColor=17181A" alt="Paper" height="20"></a>
+</p>
+
 **A Drop-In Structural Embedding for Chinese Characters via Ideographic Description Sequences**
 
 Reference implementation of the **Compositional Network Model (CNM)** — a lightweight
@@ -247,3 +262,10 @@ Licensed under the [Apache License 2.0](LICENSE).
 IDS data is derived from the [BabelStone IDS database](https://babelstone.co.uk/CJK/IDS.TXT)
 and remains subject to its own terms. Evaluation benchmarks (CCD, CLUE, CMRC, DRCD, C³,
 MSRA, OntoNotes, Weibo) are the property of their respective authors.
+
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/divider-dark.svg">
+  <img src=".github/assets/divider-light.svg" alt="Decorative wave divider" width="1200" height="40">
+</picture>
+</p>

@@ -23,6 +23,7 @@ from typing import Any
 
 import numpy as np
 from datasets import Dataset, DatasetDict, load_dataset
+from numpy.typing import NDArray
 from transformers import (
     AutoModelForMultipleChoice,
     AutoModelForQuestionAnswering,
@@ -245,7 +246,7 @@ def span_f1(gold: list[list[str]], pred: list[list[str]]) -> float:
 
 
 def decode_spans(
-    features: Dataset, examples: Dataset, start: np.ndarray, end: np.ndarray
+    features: Dataset, examples: Dataset, start: NDArray[np.float32], end: NDArray[np.float32]
 ) -> dict[str, str]:
     """The best-scoring legal answer span of each example across its overlapping windows."""
     contexts = dict(zip(examples["id"], examples["context"], strict=True))

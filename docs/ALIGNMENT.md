@@ -57,7 +57,7 @@ Where the paper gives two values for one quantity, the method section's equation
 |---|---|---|
 | Eq. 5, z = LayerNorm(W_f [e_tok; s_x] + b_f), W_f ∈ ℝ^{d×(d+d_s)} | `modeling_cnm_bert.py:150-159`, applied at `:202-205` to the token embedding alone | `test_model.py::test_embedding_interface_follows_eqs_5_and_6` |
 | Eq. 6, e = z + p + g, then BERT's embedding LayerNorm and dropout | `modeling_cnm_bert.py:205` passes z to BERT's own embedding module as `inputs_embeds` | `test_model.py::test_embedding_interface_follows_eqs_5_and_6` |
-| Transformer layers unchanged | `modeling_cnm_bert.py:181` subclasses `BertModel`; heads at `:213-270` are BERT's | `test_model.py::test_task_heads_accept_tokenizer_output` |
+| Transformer layers unchanged | `modeling_cnm_bert.py:181` subclasses `BertModel`; heads at `:213-271` are BERT's | `test_model.py::test_task_heads_accept_tokenizer_output` |
 | Fusion initialised Identity+Zero | `modeling_cnm_bert.py:174-178`, inside `_init_weights`, so it holds after `post_init` and `from_pretrained` | `test_model.py::test_identity_zero_fusion_survives_construction_and_loading`, `::test_structure_has_no_effect_at_initialisation` |
 | Learnable `s_∅` and `s_unk` | `modeling_cnm_bert.py:91`, `:171` | `test_structure_encoder.py::test_forward_runs_the_tree_once_per_unique_character` |
 | The structural pathway always applies | `modeling_cnm_bert.py:198-199` raises when `struct_ids` is missing | `test_model.py::test_missing_struct_ids_is_an_error` |
@@ -75,7 +75,7 @@ Where the paper gives two values for one quantity, the method section's equation
 | Eq. 14, aux loss −(1/L_m) Σ_l log σ(g(s_tgt))[c_l] with s_tgt = Enc(T_x) from the gold tree and g: ℝ^{d_s} → ℝ^{\|V_cmp\|} | `modeling_cnm_bert.py:218`, `:221-236` | `test_pretraining.py::test_auxiliary_loss_is_eq_14` |
 | s_tgt reaches only the auxiliary head | `modeling_cnm_bert.py:231` encodes the gold tree for the head; the Transformer sees the corrupted `struct_ids` | `test_pretraining.py::test_80_10_10_and_aligned_structural_corruption` |
 | Gold leaf components as targets, through the pre-training path | `data.py:72` (`struct_labels`), `modeling_cnm_bert.py:232` reads the leaves from the tree buffers | `test_pretraining.py::test_auxiliary_targets_reach_the_loss_through_the_pretraining_path` |
-| Eq. 15, L = L_MLM + λ L_aux, λ = 0.1 | `modeling_cnm_bert.py:245`; `configs/pretrain/base.yaml:12` | `test_pretraining.py::test_auxiliary_loss_is_eq_14` |
+| Eq. 15, L = L_MLM + λ L_aux, λ = 0.1 | `modeling_cnm_bert.py:245-246`; `configs/pretrain/base.yaml:12` | `test_pretraining.py::test_auxiliary_loss_is_eq_14` |
 
 - **Choice, reduction.** Eqs. 13 and 14 are written as sums over masked positions; both losses are averaged over masked positions, as BERT's MLM loss is, so λ keeps its meaning at any batch size.
 
@@ -106,11 +106,11 @@ Where the paper gives two values for one quantity, the method section's equation
 | CCD probing: `[CLS] x [SEP]`, four annotations, layout macro-F1, radical set F1, stroke-count MAE, stroke-type F1 | `scripts/probe_ccd.py:39-48`, `:51-66`, `:68-136` | `test_experiments.py::test_probe_reports_every_split_including_oov`, `::test_probe_metrics` |
 | IID split; long-tail split training on high and mid tiers, testing on the lowest | `scripts/probe_ccd.py:172-180`; `configs/probe/ccd.yaml:5-7` | `test_experiments.py::test_probe_reports_every_split_including_oov` |
 | OOV slice: long-tail test characters that the model's own tokenizer maps to `[UNK]` | `scripts/probe_ccd.py:47`, `:181` | same |
-| Twelve tasks: TNEWS, IFLYTEK, AFQMC, CMNLI, CSL, CLUEWSC2020, CMRC 2018, DRCD, C3, MSRA, OntoNotes 4.0, Weibo; official and canonical splits | `scripts/finetune.py:46`, `:56-108`; `configs/finetune/clue.yaml:3` | `test_experiments.py::test_finetune_protocol_writes_results_and_submission`, `::test_configs_carry_table_6` |
-| Learning-rate grid {1, 2, 3, 5}e-5, seeds 42–46, batch 32 (16 for IFLYTEK), warm-up ratio 0.1, 3–5 epochs (10 for WSC) | `configs/finetune/clue.yaml`; `scripts/finetune.py:336-350` | same |
-| Early stopping and selection on the best dev metric | `scripts/finetune.py:355-356`, `:370`, `:385-388` | `test_experiments.py::test_finetune_protocol_writes_results_and_submission` |
-| CLUE test accuracy (Table 2) | `scripts/finetune.py:389-393` writes `{task}_predict.json` for the CLUE leaderboard, and scores test splits whose labels are public | same |
-| MRC EM/F1, C3 accuracy, NER span F1 | `scripts/finetune.py:206-245`, `:265-307` | `test_experiments.py::test_mrc_and_ner_metrics` |
+| Twelve tasks: TNEWS, IFLYTEK, AFQMC, CMNLI, CSL, CLUEWSC2020, CMRC 2018, DRCD, C3, MSRA, OntoNotes 4.0, Weibo; official and canonical splits | `scripts/finetune.py:47`, `:57-109`; `configs/finetune/clue.yaml:3` | `test_experiments.py::test_finetune_protocol_writes_results_and_submission`, `::test_configs_carry_table_6` |
+| Learning-rate grid {1, 2, 3, 5}e-5, seeds 42–46, batch 32 (16 for IFLYTEK), warm-up ratio 0.1, 3–5 epochs (10 for WSC) | `configs/finetune/clue.yaml`; `scripts/finetune.py:337-351` | same |
+| Early stopping and selection on the best dev metric | `scripts/finetune.py:356-357`, `:371`, `:386-389` | `test_experiments.py::test_finetune_protocol_writes_results_and_submission` |
+| CLUE test accuracy (Table 2) | `scripts/finetune.py:390-394` writes `{task}_predict.json` for the CLUE leaderboard, and scores test splits whose labels are public | same |
+| MRC EM/F1, C3 accuracy, NER span F1 | `scripts/finetune.py:207-246`, `:266-298` | `test_experiments.py::test_mrc_and_ner_metrics` |
 | Baselines from released checkpoints under the same protocol | `scripts/finetune.py` and `scripts/probe_ccd.py` take any Hub encoder as `--model` | `test_experiments.py::test_finetune_protocol_writes_results_and_submission` |
 | Ablation rows 1–5 of Table 4 | `configs/pretrain/{baseline-wwm,base,structure-only,loss-only,flat-fusion}.yaml`; `configuration_cnm_bert.py:21-22`; flat encoder at `modeling_cnm_bert.py:124-127`; no fusion at `:196-197` | `test_experiments.py::test_configs_carry_table_6`, `test_structure_encoder.py::test_flat_ablation_is_the_mean_of_leaf_states`, `::test_operator_and_order_separate_characters_that_flat_fusion_merges`, `test_model.py::test_loss_only_ablation_leaves_the_encoder_input_untouched` |
 | §5.5 throughput at batch 32, length 512, against plain BERT | `scripts/benchmark.py:47-69` | `test_experiments.py::test_benchmark_counts_parameters_and_times_both_models` |

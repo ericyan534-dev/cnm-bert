@@ -160,7 +160,7 @@ class Fusion(nn.Linear):
 
 
 class CNMBertPreTrainedModel(BertPreTrainedModel):
-    config_class = CNMBertConfig
+    config_class = CNMBertConfig  # type: ignore[assignment, unused-ignore]
     config: CNMBertConfig
     if TYPE_CHECKING:  # Hugging Face resolves class annotations at import time
         bert: CNMBertModel
@@ -242,7 +242,8 @@ class CNMBertForMaskedLM(CNMBertPreTrainedModel, BertForMaskedLM):  # type: igno
             and self.config.aux_loss_weight > 0
             and output.loss is not None
         ):
-            output.loss = output.loss + self.config.aux_loss_weight * self.aux_loss(struct_labels)
+            aux = self.config.aux_loss_weight * self.aux_loss(struct_labels)
+            output.loss = output.loss + aux  # type: ignore[assignment, unused-ignore]
         return output
 
 
